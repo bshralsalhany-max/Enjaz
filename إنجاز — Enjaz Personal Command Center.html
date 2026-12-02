@@ -1,0 +1,3440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-accent="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنجاز — Enjaz | مركز القيادة الشخصي</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (100% SELF-CONTAINED CSS)
+    ===================================================================== */
+    :root {
+      --bg-app: #080c14;
+      --bg-surface: #111827;
+      --bg-surface-2: #1a2335;
+      --bg-surface-3: #232f46;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(59, 130, 246, 0.38);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow-card: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    html[data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8fafc;
+      --bg-surface-3: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: rgba(15, 23, 42, 0.12);
+      --shadow-card: 0 10px 25px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    html[data-accent="blue"] {
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(59, 130, 246, 0.4);
+    }
+    html[data-accent="emerald"] {
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-border: rgba(16, 185, 129, 0.4);
+    }
+    html[data-accent="purple"] {
+      --accent: #a855f7;
+      --accent-hover: #9333ea;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --accent-border: rgba(168, 85, 247, 0.4);
+    }
+    html[data-accent="orange"] {
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --accent-border: rgba(249, 115, 22, 0.4);
+    }
+    html[data-accent="crimson"] {
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --accent-border: rgba(239, 68, 68, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: transform 0.12s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Layout Helpers */
+    .hidden { display: none !important; }
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+
+    .subcard {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-height: 40px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-3);
+    }
+
+    .btn-soft {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-danger {
+      background-color: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+
+    .btn-fb {
+      background-color: #1877f2;
+      color: #ffffff;
+    }
+    .btn-fb:hover {
+      background-color: #1666d2;
+    }
+
+    .input {
+      width: 100%;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .badge-success {
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    .badge-warn {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    .badge-danger {
+      background-color: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .split-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+
+    @media (max-width: 900px) {
+      .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .stack-md { display: flex; flex-direction: column; gap: 16px; }
+
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .text-xs { font-size: 0.78rem; }
+    .text-sm { font-size: 0.88rem; }
+    .text-lg { font-size: 1.15rem; font-weight: 800; }
+    .text-xl { font-size: 1.45rem; font-weight: 800; }
+
+    /* =====================================================================
+       2. LOGIN SCREEN & PERSISTENT HEADER
+    ===================================================================== */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 940px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background-color: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 12px;
+      scrollbar-width: thin;
+    }
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-pill.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* =====================================================================
+       3. CHESS PRO BOARD, EVALUATION BAR & CLOCK
+    ===================================================================== */
+    .chess-stage {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+    }
+    .eval-bar-wrap {
+      width: 24px;
+      min-width: 24px;
+      border-radius: 8px;
+      background-color: #1e293b;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+    }
+    .eval-bar-white {
+      width: 100%;
+      background-color: #f8fafc;
+      transition: height 0.3s ease;
+    }
+    .eval-bar-label {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #f8fafc;
+      text-shadow: 0 1px 2px #000;
+    }
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      aspect-ratio: 1 / 1;
+      flex: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      user-select: none;
+    }
+    .sq {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.35rem, 4.3vw, 2.25rem);
+      position: relative;
+      cursor: pointer;
+    }
+    .sq.light { background-color: #e2e8f0; color: #0f172a; }
+    .sq.dark { background-color: #3b526b; color: #f8fafc; }
+    html[data-accent="emerald"] .sq.dark { background-color: #166534; }
+    html[data-accent="purple"] .sq.dark { background-color: #581c87; }
+    html[data-accent="orange"] .sq.dark { background-color: #9a3412; }
+    html[data-accent="crimson"] .sq.dark { background-color: #991b1b; }
+
+    .sq.selected {
+      outline: 3px solid #facc15;
+      outline-offset: -3px;
+      z-index: 2;
+    }
+    .sq.last-move {
+      box-shadow: inset 0 0 0 3px rgba(250, 204, 21, 0.7);
+    }
+    .sq.legal-move::after {
+      content: "";
+      width: 28%;
+      height: 28%;
+      border-radius: 50%;
+      background-color: rgba(16, 185, 129, 0.85);
+    }
+    .sq.legal-capture::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 3px solid rgba(239, 68, 68, 0.85);
+    }
+    .sq.in-check {
+      background-color: rgba(239, 68, 68, 0.75) !important;
+    }
+
+    /* =====================================================================
+       4. MINI-GAMES (SNAKE, 2048, TIC-TAC-TOE)
+    ===================================================================== */
+    .snake-canvas {
+      background-color: #030712;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      max-width: 100%;
+      display: block;
+    }
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      gap: 6px;
+      justify-content: center;
+    }
+    .board-2048 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      background-color: var(--bg-surface-2);
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+    .tile-2048 {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 280px;
+    }
+    .ttt-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background-color: var(--bg-surface-3);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    /* Toast & Modal */
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-stack"></div>
+
+  <!-- Assistant Reminder Modal -->
+  <div id="reminder-modal" class="modal-backdrop hidden">
+    <div class="card modal-card stack-md">
+      <div class="flex-between">
+        <div class="flex-row">
+          <div id="rem-avatar" class="brand-logo">🧔🏽‍♂️</div>
+          <div>
+            <p id="rem-sender" class="text-xs text-accent" style="font-weight:800;">تنبيه من Abdo</p>
+            <h3 id="rem-title" class="text-lg">موعد مهمة</h3>
+          </div>
+        </div>
+        <button id="rem-close-x" class="btn btn-secondary" style="padding:6px 10px;">✕</button>
+      </div>
+      <p id="rem-body" class="text-sm text-muted"></p>
+      <div class="flex-row" style="justify-content:flex-end;">
+        <button id="rem-speak-btn" class="btn btn-secondary">🔊 نطق التنبيه</button>
+        <button id="rem-ok-btn" class="btn btn-primary">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       0. LOGIN SCREEN (شاشة تسجيل الدخول والترحيب الشخصي)
+  ===================================================================== -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-box split-12">
+      <!-- Brand Intro -->
+      <div class="card col-5 stack-md" style="justify-content:space-between;">
+        <div class="stack-sm">
+          <span class="badge badge-accent">🏅 تطبيق إنجاز • Enjaz</span>
+          <h1 class="text-xl" style="font-size:1.85rem;">مرحباً بك في <span class="text-accent">إنجاز</span></h1>
+          <p class="text-sm text-muted">
+            منصتك الشخصية المتكاملة لتنظيم الدراسة والواجبات، متابعة الصلوات بالتفصيل، احتراف الشطرنج، المساعدين الذكيين Abdo و سميرة، متابعة ببجي، الألعاب، والصحة.
+          </p>
+        </div>
+
+        <div class="stack-sm">
+          <div class="subcard flex-row">
+            <span style="font-size:1.5rem;">♟️</span>
+            <div>
+              <p class="text-xs" style="font-weight:800;">ركن الشطرنج الاحترافي</p>
+              <p class="text-xs text-muted">محرك قانوني كامل + شريط تقييم + افتتاحيات + مقارنة لاعبين</p>
+            </div>
+          </div>
+          <div class="subcard flex-row">
+            <span style="font-size:1.5rem;">🎙️</span>
+            <div>
+              <p class="text-xs" style="font-weight:800;">المساعدان Abdo و سميرة (Samira)</p>
+              <p class="text-xs text-muted">صوت ذكوري مميز لـ Abdo وصوت أنثوي لـ Samira</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <div class="card col-7 stack-md">
+        <div>
+          <p class="text-xs text-accent" style="font-weight:800;">تسجيل الدخول السريع</p>
+          <h2 id="login-live-greeting" class="text-xl" style="margin-top:4px;">مرحباً بشر الصالحاني</h2>
+          <p class="text-xs text-muted">اكتب اسمك أو اختر حساباً محفوظاً للدخول فوراً إلى تطبيق إنجاز.</p>
+        </div>
+
+        <form id="login-form" class="stack-sm">
+          <div>
+            <label class="text-xs" style="font-weight:700; display:block; margin-bottom:5px;" for="login-name">الاسم / اسم المستخدم</label>
+            <input id="login-name" class="input" type="text" required value="بشر الصالحاني" placeholder="مثال: بشر الصالحاني أو عمر" />
+            <div class="flex-row" style="margin-top:8px;">
+              <button type="button" class="btn btn-secondary quick-user-btn" data-name="بشر الصالحاني" data-email="bishr@enjaz.app" style="padding:5px 11px; min-height:30px; font-size:0.76rem;">بشر الصالحاني</button>
+              <button type="button" class="btn btn-secondary quick-user-btn" data-name="عمر" data-email="omar@enjaz.app" style="padding:5px 11px; min-height:30px; font-size:0.76rem;">عمر</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs" style="font-weight:700; display:block; margin-bottom:5px;" for="login-email">البريد الإلكتروني (Email)</label>
+            <input id="login-email" class="input" type="email" value="bishr@enjaz.app" placeholder="name@example.com" />
+          </div>
+
+          <div class="grid-2" style="padding-top:6px;">
+            <button type="submit" class="btn btn-primary">🚀 دخول إلى إنجاز</button>
+            <button type="button" id="fb-login-btn" class="btn btn-fb">📘 تسجيل عبر فيسبوك</button>
+          </div>
+        </form>
+
+        <div style="border-top:1px solid var(--border-color); padding-top:12px;">
+          <p class="text-xs text-muted" style="font-weight:700; margin-bottom:8px;">الحسابات المحفوظة:</p>
+          <div id="login-saved-list" class="flex-row"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL (شريط الترحيب العلوي الثابت + 10 أقسام)
+  ===================================================================== -->
+  <div id="app-shell" class="hidden">
+    <header class="top-header">
+      <div class="container">
+        <div class="top-bar-inner">
+          <div class="flex-row">
+            <div class="brand-logo">🏅</div>
+            <div>
+              <div class="flex-row">
+                <h1 id="top-welcome-text" class="text-lg">أهلاً بشر الصالحاني</h1>
+                <span id="top-brand-badge" class="badge badge-accent">إنجاز • Enjaz</span>
+                <span id="top-provider-badge" class="badge badge-success">نشط</span>
+              </div>
+              <p id="top-sub-text" class="text-xs text-muted">تطبيق إنجاز • مركزك الشخصي المتكامل لتحقيق أهدافك</p>
+            </div>
+          </div>
+
+          <div class="flex-row">
+            <button id="voice-mute-btn" class="btn btn-secondary" style="padding:7px 12px; min-height:36px;">
+              <span id="voice-mute-icon">🔊</span>
+              <span id="voice-mute-label">الصوت مفعل</span>
+            </button>
+            <button id="top-settings-btn" class="btn btn-secondary" style="padding:7px 12px; min-height:36px;">⚙️ الإعدادات</button>
+            <button id="top-logout-btn" class="btn btn-danger" style="padding:7px 12px; min-height:36px;">خروج</button>
+          </div>
+        </div>
+
+        <!-- Navigation Strip -->
+        <nav id="main-nav" class="nav-strip"></nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:20px; padding-bottom:36px;">
+      <!-- Quick KPI Overview -->
+      <section class="grid-4" style="margin-bottom:18px;">
+        <div class="card flex-between">
+          <div>
+            <p class="text-xs text-muted">صلوات اليوم</p>
+            <p id="kpi-prayers" class="text-xl text-accent">0 / 5</p>
+          </div>
+          <span style="font-size:1.6rem;">🕌</span>
+        </div>
+        <div class="card flex-between">
+          <div>
+            <p class="text-xs text-muted">مهام اليوم (Abdo/سميرة)</p>
+            <p id="kpi-tasks" class="text-xl">0 / 0</p>
+          </div>
+          <span style="font-size:1.6rem;">📋</span>
+        </div>
+        <div class="card flex-between">
+          <div>
+            <p class="text-xs text-muted">ساعات لعب اليوم</p>
+            <p id="kpi-gaming" class="text-xl">0.0 س</p>
+          </div>
+          <span style="font-size:1.6rem;">🎮</span>
+        </div>
+        <div class="card flex-between">
+          <div>
+            <p class="text-xs text-muted">صافي السعرات</p>
+            <p id="kpi-calories" class="text-xl">0 kcal</p>
+          </div>
+          <span style="font-size:1.6rem;">🥗</span>
+        </div>
+      </section>
+
+      <!-- ==================== 1. أرشيف الدراسة والمراجع ==================== -->
+      <section id="sec-study" class="app-section stack-md">
+        <div class="card flex-between">
+          <div>
+            <span class="badge badge-accent">القسم 01 • المكتبة الأكاديمية</span>
+            <h2 class="text-xl" style="margin-top:6px;">أرشيف الدراسة والمراجع</h2>
+            <p class="text-xs text-muted">نظم ملفاتك وملخصاتك حسب المادة ← الوحدة/الدرس ← الملفات (PDF، صور، ملاحظات) مع وسوم وبحث سريع.</p>
+          </div>
+        </div>
+
+        <div class="card flex-between">
+          <input id="study-search" class="input" style="max-width:420px;" type="text" placeholder="🔍 ابحث في المواد، الدروس، أو أسماء الملفات..." />
+          <div id="study-tag-bar" class="flex-row">
+            <button class="btn btn-primary study-tag-filter" data-tag="ALL">الكل</button>
+            <button class="btn btn-secondary study-tag-filter" data-tag="مهم للامتحان">مهم للامتحان</button>
+            <button class="btn btn-secondary study-tag-filter" data-tag="ملخص">ملخص</button>
+            <button class="btn btn-secondary study-tag-filter" data-tag="مراجعة سريعة">مراجعة سريعة</button>
+          </div>
+        </div>
+
+        <div class="split-12">
+          <div class="col-4 stack-md">
+            <div class="card stack-sm">
+              <h3 class="text-sm" style="font-weight:800;">المواد الدراسية</h3>
+              <div id="study-subjects-list" class="stack-sm"></div>
+            </div>
+            <form id="add-subject-form" class="card stack-sm">
+              <h4 class="text-xs text-accent" style="font-weight:800;">+ إضافة مادة دراسية جديدة</h4>
+              <input id="new-subject-input" class="input" type="text" required placeholder="مثال: العلوم، الفلسفة..." />
+              <button type="submit" class="btn btn-primary">حفظ المادة</button>
+            </form>
+          </div>
+
+          <div class="col-8 stack-md">
+            <form id="add-study-entry-form" class="card stack-sm">
+              <div class="flex-between">
+                <h3 class="text-sm" style="font-weight:800;">إضافة مرجع أو ملف دراسي</h3>
+                <span id="study-active-subject-badge" class="badge badge-accent">المادة: —</span>
+              </div>
+              <div class="grid-3">
+                <select id="study-subject-select" class="input"></select>
+                <input id="study-lesson-input" class="input" type="text" required placeholder="الوحدة / الدرس" />
+                <select id="study-type-select" class="input">
+                  <option value="PDF">📄 ملف PDF</option>
+                  <option value="صورة">🖼️ صورة / مخطط</option>
+                  <option value="ملاحظات">📝 ملخص نصي</option>
+                </select>
+              </div>
+              <div class="grid-3">
+                <input id="study-title-input" class="input" type="text" required placeholder="عنوان الملف أو المرجع" />
+                <select id="study-tag-select" class="input">
+                  <option value="مهم للامتحان">مهم للامتحان</option>
+                  <option value="ملخص">ملخص</option>
+                  <option value="مراجعة سريعة">مراجعة سريعة</option>
+                </select>
+                <input id="study-file-picker" class="input" type="file" accept=".pdf,image/*,.txt,.doc,.docx" />
+              </div>
+              <input id="study-note-input" class="input" type="text" placeholder="ملاحظة أو وصف مختصر للملف..." />
+              <button type="submit" class="btn btn-primary" style="align-self:flex-start;">💾 حفظ في الأرشيف</button>
+            </form>
+
+            <div id="study-entries-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. متابعة الصلوات ومخططها البياني ==================== -->
+      <section id="sec-prayers" class="app-section hidden stack-md">
+        <div class="card flex-between">
+          <div>
+            <span class="badge badge-accent">القسم 02 • الالتزام والتفاصيل</span>
+            <h2 class="text-xl" style="margin-top:6px;">متابعة الصلوات ومخططها البياني</h2>
+            <p class="text-xs text-muted">حدد لكل صلاة: صليت أم لا، وهل كانت (جماعة في المسجد / جماعة في البيت أو المدرسة / منفردة)، وهل كانت (على وقتها / قضاءً).</p>
+          </div>
+          <div class="flex-row">
+            <span class="text-xs" style="font-weight:700;">التاريخ:</span>
+            <input id="prayer-date" class="input" style="width:auto;" type="date" />
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <p class="text-xs text-muted">🕌 جماعة في المسجد</p>
+            <p id="p-kpi-mosque" class="text-lg" style="color:#34d399;">0 صلوات</p>
+          </div>
+          <div class="card">
+            <p class="text-xs text-muted">👥 جماعة (بيت/مدرسة)</p>
+            <p id="p-kpi-group" class="text-lg text-accent">0 صلوات</p>
+          </div>
+          <div class="card">
+            <p class="text-xs text-muted">🧍 منفردة</p>
+            <p id="p-kpi-solo" class="text-lg" style="color:#fbbf24;">0 صلوات</p>
+          </div>
+          <div class="card">
+            <p class="text-xs text-muted">⏰ على وقتها / ⏳ قضاءً</p>
+            <p id="p-kpi-timing" class="text-lg">0 / 0</p>
+          </div>
+        </div>
+
+        <div class="split-12">
+          <div class="col-7 card stack-sm">
+            <div class="flex-between">
+              <h3 class="text-sm" style="font-weight:800;">الصلوات الخمس وتفاصيل الأداء</h3>
+              <span id="prayer-day-badge" class="badge badge-accent">0 / 5 (0%)</span>
+            </div>
+            <div id="prayers-container" class="stack-sm"></div>
+          </div>
+
+          <div class="col-5 card stack-md">
+            <div class="flex-between">
+              <div>
+                <h3 class="text-sm" style="font-weight:800;">المخطط البياني للصلوات</h3>
+                <p id="prayer-chart-caption" class="text-xs text-muted">نسبة الالتزام الأسبوعي</p>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary prayer-chart-tab" data-mode="weekly">أسبوعي</button>
+                <button class="btn btn-secondary prayer-chart-tab" data-mode="manner">المسجد/جماعة</button>
+                <button class="btn btn-secondary prayer-chart-tab" data-mode="timing">الوقت/قضاء</button>
+              </div>
+            </div>
+            <div id="prayer-svg-chart" style="width:100%; min-height:220px;"></div>
+            <div class="subcard text-xs text-muted">
+              🌟 صلاة الجماعة في المسجد وعلى وقتها ترفع مؤشر الالتزام الكامل في إنجاز.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. ركن الشطرنج الاحترافي (CHESS HUB PRO) ==================== -->
+      <section id="sec-chess" class="app-section hidden stack-md">
+        <div class="card flex-between">
+          <div>
+            <span class="badge badge-accent">🏆 القسم الرئيسي الأكثر احترافية في إنجاز</span>
+            <h2 class="text-xl" style="margin-top:6px;">ركن الشطرنج الاحترافي (Chess Hub Pro)</h2>
+            <p class="text-xs text-muted">محرك شطرنج قانوني متكامل، شريط تقييم الأفضلية، كاشف الافتتاحيات، سجل PGN، ساعة شطرنج ثنائية، ألغاز تكتيكية، ومقارنة لاعبي Chess.com.</p>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary chess-mode-btn" data-mode="coach">🤖 مدرب / روبوت</button>
+            <button class="btn btn-secondary chess-mode-btn" data-mode="pvp">👥 أوفلاين + ساعة</button>
+            <button class="btn btn-secondary chess-mode-btn" data-mode="puzzle">🧩 ألغاز تكتيكية</button>
+            <button class="btn btn-secondary chess-mode-btn" data-mode="chesscom">🌐 Chess.com</button>
+            <button class="btn btn-secondary chess-mode-btn" data-mode="compare">⚔️ مقارنة لاعبين</button>
+          </div>
+        </div>
+
+        <!-- Play & Analysis Grid -->
+        <div id="chess-play-panel" class="split-12">
+          <!-- Board + Eval Bar -->
+          <div class="col-6 card stack-md" style="align-items:center;">
+            <div class="flex-between" style="width:100%;">
+              <div class="flex-row">
+                <span id="chess-turn-badge" class="badge badge-accent">⬜ دور الأبيض</span>
+                <span id="chess-check-badge" class="badge badge-danger hidden">⚠️ كش ملك!</span>
+              </div>
+              <span id="chess-opening-pill" class="badge badge-success">📖 الوضع الافتتاحي</span>
+            </div>
+
+            <!-- Dual Chess Clock -->
+            <div id="chess-clock-bar" class="grid-3 hidden" style="width:100%;">
+              <div id="clock-w-card" class="subcard" style="text-align:center;">
+                <p class="text-xs text-muted">⬜ الأبيض</p>
+                <p id="clock-w-val" class="text-lg" style="font-family:monospace;">05:00</p>
+              </div>
+              <div class="stack-sm" style="justify-content:center;">
+                <button id="clock-start-btn" class="btn btn-primary" style="padding:6px; min-height:32px; font-size:0.75rem;">▶ تشغيل</button>
+                <button id="clock-reset-btn" class="btn btn-secondary" style="padding:5px; min-height:28px; font-size:0.72rem;">ضبط 5 د</button>
+              </div>
+              <div id="clock-b-card" class="subcard" style="text-align:center;">
+                <p class="text-xs text-muted">⬛ الأسود</p>
+                <p id="clock-b-val" class="text-lg" style="font-family:monospace;">05:00</p>
+              </div>
+            </div>
+
+            <!-- Board Stage -->
+            <div class="chess-stage">
+              <div class="eval-bar-wrap" title="شريط تقييم الأفضلية">
+                <span id="eval-score-txt" class="eval-bar-label">0.0</span>
+                <div id="eval-white-bar" class="eval-bar-white" style="height:50%;"></div>
+              </div>
+              <div id="chess-board-grid" class="chess-board"></div>
+            </div>
+
+            <div class="flex-between" style="width:100%;">
+              <button id="chess-new-btn" class="btn btn-secondary">🔄 دور جديد</button>
+              <button id="chess-undo-btn" class="btn btn-secondary">↩️ تراجع</button>
+              <button id="chess-clock-toggle-btn" class="btn btn-secondary">⏱️ الساعة</button>
+              <button id="chess-hint-btn" class="btn btn-soft">💡 تلميح</button>
+            </div>
+          </div>
+
+          <!-- Coach, Opening Explorer, PGN & Puzzles -->
+          <div class="col-6 card stack-md">
+            <div class="flex-between">
+              <h3 class="text-sm" style="font-weight:800;">لوحة التحليل والمدرب الذكي</h3>
+              <div id="bot-level-box" class="flex-row">
+                <span class="text-xs text-muted">مستوى الروبوت:</span>
+                <select id="chess-bot-diff" class="input" style="width:auto; padding:6px 10px;">
+                  <option value="easy">مبتدئ (تعليمي)</option>
+                  <option value="medium" selected>متوسط (تكتيكي)</option>
+                  <option value="hard">متقدم (قوي)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="subcard flex-between">
+              <div>
+                <p class="text-xs text-muted">كاشف الافتتاحيات (Opening Explorer)</p>
+                <p id="chess-opening-full" class="text-sm text-accent" style="font-weight:800;">الوضع الافتتاحي القياسي (Starting Position)</p>
+              </div>
+              <span id="chess-quality-tag" class="badge badge-accent">جاهز</span>
+            </div>
+
+            <div class="subcard stack-sm" style="border-right:4px solid var(--accent);">
+              <div class="flex-between">
+                <span class="text-xs text-accent" style="font-weight:800;">🎓 تحليل المدرب الفوري</span>
+                <span id="chess-eval-summary" class="badge badge-accent">تقييم: 0.0 (متوازن)</span>
+              </div>
+              <p id="chess-coach-msg" class="text-sm">
+                اختر قطعة بيضاء لتحريكها! نصيحة البداية: السيطرة على المركز (e4 أو d4) وانتشار الأحصنة والأفيلة مبكراً يمنحك أفضلية هجومية.
+              </p>
+            </div>
+
+            <!-- Interactive Tactical Puzzle Box -->
+            <div class="subcard stack-sm">
+              <div class="flex-between">
+                <div class="flex-row">
+                  <span class="text-xs" style="font-weight:800;">🧩 ألغاز تكتيكية على الرقعة</span>
+                  <span id="puzzle-rating-pill" class="badge badge-accent">تقييم: 1350</span>
+                </div>
+                <button id="puzzle-next-btn" class="text-xs text-accent" style="font-weight:800;">لغز التالي ←</button>
+              </div>
+              <p id="puzzle-desc" class="text-xs text-muted"></p>
+              <div class="flex-row">
+                <button id="puzzle-load-btn" class="btn btn-primary" style="padding:6px 12px; min-height:32px; font-size:0.76rem;">🎯 وضع اللغز على الرقعة</button>
+                <button id="puzzle-sol-btn" class="btn btn-secondary" style="padding:6px 12px; min-height:32px; font-size:0.76rem;">إظهار الحل</button>
+              </div>
+              <p id="puzzle-sol-text" class="text-xs hidden" style="color:#34d399; font-weight:700;"></p>
+            </div>
+
+            <!-- PGN History -->
+            <div>
+              <div class="flex-between" style="margin-bottom:6px;">
+                <span class="text-xs text-muted" style="font-weight:700;">سجل النقلات القياسي (PGN Move History)</span>
+                <span class="text-xs text-muted">! قوية • ? غير دقيقة</span>
+              </div>
+              <div id="chess-pgn-box" class="subcard flex-row" dir="ltr" style="max-height:110px; overflow-y:auto; font-family:monospace; font-size:0.8rem;">
+                <span class="text-muted">1. ...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chess.com Single Profile Panel -->
+        <div id="chesscom-single-panel" class="card hidden stack-md">
+          <div class="flex-between">
+            <div>
+              <h3 class="text-lg">ربط حساب Chess.com وتطور التقييم</h3>
+              <p class="text-xs text-muted">أدخل اسم المستخدم على Chess.com لعرض التقييمات ونسب الفوز والخسارة ومنحنى التطور.</p>
+            </div>
+            <form id="chesscom-fetch-form" class="flex-row">
+              <input id="chesscom-user-input" class="input" style="width:200px;" type="text" value="hikaru" placeholder="اسم المستخدم في Chess.com" />
+              <button type="submit" class="btn btn-primary">جلب البيانات</button>
+            </form>
+          </div>
+          <p id="chesscom-status-msg" class="text-xs text-accent" style="font-weight:700;"></p>
+          <div class="split-12">
+            <div id="chesscom-profile-box" class="col-5 subcard stack-sm"></div>
+            <div class="col-7 subcard stack-sm">
+              <h4 class="text-xs" style="font-weight:800;">منحنى تطور التقييم (Rating Progression)</h4>
+              <div id="chesscom-svg-chart" style="width:100%; min-height:190px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chess.com Player vs Player Comparison Panel -->
+        <div id="chesscom-compare-panel" class="card hidden stack-md">
+          <div class="flex-between">
+            <div>
+              <h3 class="text-lg">⚔️ مقارنة احترافية بين لاعبين على Chess.com</h3>
+              <p class="text-xs text-muted">قارن بين حسابين في Rapid و Blitz و Bullet وأعلى تقييم ونسب الفوز.</p>
+            </div>
+            <form id="chesscom-cmp-form" class="flex-row">
+              <input id="chess-cmp-u1" class="input" style="width:150px;" type="text" value="hikaru" required placeholder="اللاعب الأول" />
+              <input id="chess-cmp-u2" class="input" style="width:150px;" type="text" value="magnuscarlsen" required placeholder="اللاعب الثاني" />
+              <button type="submit" class="btn btn-primary">مقارنة شاملة</button>
+            </form>
+          </div>
+          <p id="chess-cmp-status" class="text-xs text-accent" style="font-weight:700;"></p>
+          <div class="split-12">
+            <div id="chess-cmp-cards" class="col-7 grid-2"></div>
+            <div class="col-5 subcard stack-sm">
+              <h4 class="text-xs" style="font-weight:800;">مقارنة التقييمات (Rapid / Blitz / Bullet)</h4>
+              <div id="chess-cmp-svg" style="width:100%; min-height:200px;"></div>
+            </div>
+          </div>
+          <div id="chess-cmp-summary" class="subcard text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. المساعدان الشخصيان: ABDO و SAMIRA ==================== -->
+      <section id="sec-assistants" class="app-section hidden stack-md">
+        <div class="card flex-between">
+          <div class="flex-row">
+            <div id="assist-avatar" class="brand-logo" style="width:56px; height:56px; font-size:1.8rem;">🧔🏽‍♂️</div>
+            <div>
+              <span class="badge badge-accent">القسم 04 • المساعد الشخصي الذكي</span>
+              <h2 id="assist-title" class="text-xl" style="margin-top:4px;">المساعد Abdo</h2>
+              <p id="assist-desc" class="text-xs text-muted">ينظم مهامك اليومية بجدول زمني ويذكرك في موعد كل مهمة بصوت رجولي مميز.</p>
+              <p id="assist-voice-meta" class="text-xs text-accent" style="font-weight:700; margin-top:3px;"></p>
+            </div>
+          </div>
+
+          <div class="flex-row">
+            <div class="subcard flex-row" style="padding:6px 8px;">
+              <button id="select-abdo-btn" class="btn btn-primary" style="padding:6px 12px; min-height:34px;">🧔🏽‍♂️ Abdo (ذكر)</button>
+              <button id="test-abdo-voice-btn" class="btn btn-secondary" style="padding:6px 10px; min-height:34px;">🔊 اختبار</button>
+            </div>
+            <div class="subcard flex-row" style="padding:6px 8px;">
+              <button id="select-samira-btn" class="btn btn-secondary" style="padding:6px 12px; min-height:34px;">👩🏻 سميرة (Samira)</button>
+              <button id="test-samira-voice-btn" class="btn btn-secondary" style="padding:6px 10px; min-height:34px;">🔊 اختبار</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-12">
+          <form id="add-task-form" class="col-5 card stack-sm">
+            <h3 class="text-sm" style="font-weight:800;">➕ إضافة مهمة لجدول اليوم</h3>
+            <input id="task-title-input" class="input" type="text" required placeholder="مثال: مراجعة الفيزياء أو تمرين رياضي" />
+            <div class="grid-2">
+              <div>
+                <label class="text-xs text-muted">الوقت</label>
+                <input id="task-time-input" class="input" type="time" required value="23:30" />
+              </div>
+              <div>
+                <label class="text-xs text-muted">الأولوية</label>
+                <select id="task-priority-input" class="input">
+                  <option value="عالية">🔥 عالية</option>
+                  <option value="متوسطة" selected>⚡ متوسطة</option>
+                  <option value="هادئة">🌿 هادئة</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">إضافة إلى الجدول</button>
+          </form>
+
+          <div class="col-7 card stack-sm">
+            <div class="flex-between">
+              <h3 class="text-sm" style="font-weight:800;">جدول المهام اليومي والتذكيرات</h3>
+              <span id="assist-tasks-count" class="badge badge-accent">0 مهام</span>
+            </div>
+            <div id="assist-tasks-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. ركن الألعاب المصغرة (MINI-GAMES) ==================== -->
+      <section id="sec-games" class="app-section hidden stack-md">
+        <div class="card flex-between">
+          <div>
+            <span class="badge badge-accent">القسم 05 • استراحة سريعة</span>
+            <h2 class="text-xl" style="margin-top:6px;">ركن الألعاب المصغرة</h2>
+            <p class="text-xs text-muted">لعبة الدودة (Snake) الكلاسيكية، لعبة 2048، ولعبة إكس-أو (Tic-Tac-Toe) مع حفظ أعلى النقاط.</p>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary mg-tab-btn" data-game="snake">🐍 الدودة (Snake)</button>
+            <button class="btn btn-secondary mg-tab-btn" data-game="2048">🔢 2048</button>
+            <button class="btn btn-secondary mg-tab-btn" data-game="ttt">⭕ Tic-Tac-Toe</button>
+          </div>
+        </div>
+
+        <!-- Snake -->
+        <div id="mg-panel-snake" class="card stack-md" style="align-items:center;">
+          <div class="flex-between" style="width:100%; max-width:380px;">
+            <span class="badge badge-accent">النقاط: <strong id="snake-score">0</strong></span>
+            <span class="badge badge-warn">الأعلى: <strong id="snake-best">0</strong></span>
+            <button id="snake-start-btn" class="btn btn-primary" style="padding:6px 14px; min-height:34px;">ابدأ / إعادة</button>
+          </div>
+          <canvas id="snake-canvas" class="snake-canvas" width="360" height="360"></canvas>
+          <div class="dpad-grid">
+            <div></div>
+            <button class="btn btn-secondary snake-dir-btn" data-dx="0" data-dy="-1">▲</button>
+            <div></div>
+            <button class="btn btn-secondary snake-dir-btn" data-dx="-1" data-dy="0">◀</button>
+            <button class="btn btn-secondary snake-dir-btn" data-dx="0" data-dy="1">▼</button>
+            <button class="btn btn-secondary snake-dir-btn" data-dx="1" data-dy="0">▶</button>
+          </div>
+        </div>
+
+        <!-- 2048 -->
+        <div id="mg-panel-2048" class="card hidden stack-md" style="align-items:center;">
+          <div class="flex-between" style="width:100%; max-width:340px;">
+            <span class="badge badge-accent">النقاط: <strong id="g2048-score">0</strong></span>
+            <span class="badge badge-warn">الأعلى: <strong id="g2048-best">0</strong></span>
+            <button id="g2048-new-btn" class="btn btn-primary" style="padding:6px 14px; min-height:34px;">جديد</button>
+          </div>
+          <div id="g2048-board" class="board-2048"></div>
+          <div class="flex-row">
+            <button class="btn btn-secondary g2048-dir-btn" data-dir="up">↑ أعلى</button>
+            <button class="btn btn-secondary g2048-dir-btn" data-dir="down">↓ أسفل</button>
+            <button class="btn btn-secondary g2048-dir-btn" data-dir="left">← يسار</button>
+            <button class="btn btn-secondary g2048-dir-btn" data-dir="right">→ يمين</button>
+          </div>
+        </div>
+
+        <!-- Tic-Tac-Toe -->
+        <div id="mg-panel-ttt" class="card hidden stack-md" style="align-items:center;">
+          <div class="flex-between" style="width:100%; max-width:280px;">
+            <span id="ttt-status" class="text-sm text-accent" style="font-weight:800;">دور اللاعب X</span>
+            <button id="ttt-reset-btn" class="btn btn-primary" style="padding:6px 12px; min-height:32px;">إعادة</button>
+          </div>
+          <div id="ttt-grid" class="ttt-grid"></div>
+          <p class="text-xs text-muted">فوز X: <strong id="ttt-wx">0</strong> • فوز O: <strong id="ttt-wo">0</strong></p>
+        </div>
+      </section>
+
+      <!-- ==================== 6. متتبع ساعات اللعب ومخططاتها البيانية ==================== -->
+      <section id="sec-gaming" class="app-section hidden stack-md">
+        <div class="card flex-between">
+          <div>
+            <span class="badge badge-accent">القسم 06 • مراقبة وقت اللعب</span>
+            <h2 class="text-xl" style="margin-top:6px;">متتبع ساعات اللعب ومخططاتها البيانية</h2>
+            <p class="text-xs text-muted">سجّل ساعات لعبك في PUBG Mobile و Minecraft و Rocket League وغيرها عبر مؤقت مباشر أو إدخال يدوي.</p>
+          </div>
+          <div class="flex-row">
+            <span class="text-xs" style="font-weight:700;">الحد اليومي (ساعات):</span>
+            <input id="gaming-limit-input" class="input" style="width:85px;" type="number" step="0.5" min="0.5" max="12" value="2.5" />
+          </div>
+        </div>
+
+        <div class="split-12">
+          <div class="col-5 card stack-md">
+            <h3 class="text-sm" style="font-weight:800;">مؤقت الجلسة المباشر</h3>
+            <div class="subcard stack-sm" style="text-align:center;">
+              <select id="gaming-live-select" class="input">
+                <option value="PUBG Mobile">🔫 PUBG Mobile</option>
+                <option value="Minecraft">⛏️ Minecraft</option>
+                <option value="Rocket League">🚗 Rocket League</option>
+                <option value="Where Winds Meet">⚔️ Where Winds Meet</option>
+              </select>
+              <div id="gaming-stopwatch-txt" style="font-size:2.1rem; font-weight:800; font-family:monospace; color:var(--accent);">00:00:00</div>
+              <div class="flex-row" style="justify-content:center;">
+                <button id="gaming-sw-toggle" class="btn btn-primary">▶ بدء الجلسة</button>
+                <button id="gaming-sw-save" class="btn btn-secondary">💾 حفظ الوقت</button>
+              </div>
+            </div>
+
+            <form id="gaming-manual-form" class="stack-sm">
+              <h4 class="text-xs" style="font-weight:800;">+ إضافة جلسة لعب يدوياً</h4>
+              <div class="grid-2">
+                <input id="gaming-manual-name" class="input" type="text" required value="PUBG Mobile" placeholder="اسم اللعبة" />
+                <input id="gaming-manual-hours" class="input" type="number" step="0.25" min="0.1" max="15" required placeholder="الساعات (مثال: 1.5)" />
+              </div>
+              <button type="submit" class="btn btn-secondary">تسجيل الساعات</button>
+            </form>
+          </div>
+
+          <div class="col-7 card stack-md">
+            <div class="flex-between">
+              <h3 class="text-sm" style="font-weight:800;">المخطط البياني الأسبوعي لساعات اللعب</h3>
+              <span id="gaming-limit-badge" class="badge badge-accent">ضمن الحد اليومي</span>
+            </div>
+            <div id="gaming-svg-chart" style="width:100%; min-height:210px;"></div>
+            <div id="gaming-logs-list" class="stack-sm" style="max-height:160px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. منظم الواجبات المدرسية ==================== -->
+      <section id="sec-homework" class="app-section hidden stack-md">
+        <div class="card flex-between">
+          <div>
+            <span class="badge badge-accent">القسم 07 • متابعة الواجبات</span>
+            <h2 class="text-xl" style="margin-top:6px;">منظم الواجبات المدرسية</h2>
+            <p class="text-xs text-muted">نظم واجبات كل مادة وحدد حالتها (تم الإنجاز، قيد التنفيذ، لم يتم) مع تنبيه للمواعيد القريبة.</p>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary hw-filter-btn" data-filter="ALL">الكل</button>
+            <button class="btn btn-secondary hw-filter-btn" data-filter="لم يتم">لم يتم</button>
+            <button class="btn btn-secondary hw-filter-btn" data-filter="قيد التنفيذ">قيد التنفيذ</button>
+            <button class="btn btn-secondary hw-filter-btn" data-filter="تم الإنجاز">تم الإنجاز</button>
+          </div>
+        </div>
+
+        <div class="split-12">
+          <form id="add-hw-form" class="col-4 card stack-sm">
+            <h3 class="text-sm" style="font-weight:800;">➕ إضافة واجب مدرسي</h3>
+            <input id="hw-subject" class="input" type="text" required placeholder="المادة (مثال: الرياضيات)" />
+            <input id="hw-title" class="input" type="text" required placeholder="عنوان أو وصف الواجب" />
+            <div class="grid-2">
+              <input id="hw-due" class="input" type="date" required />
+              <select id="hw-status" class="input">
+                <option value="لم يتم">لم يتم</option>
+                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                <option value="تم الإنجاز">تم الإنجاز</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ الواجب</button>
+          </form>
+
+          <div id="hw-list" class="col-8 stack-sm"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. قسم ببجي الخاص (PUBG HUB) ==================== -->
+      <section id="sec-pubg" class="app-section hidden stack-md">
+        <div class="card">
+          <span class="badge badge-accent">القسم 08 • مركز ببجي التكتيكي</span>
+          <h2 class="text-xl" style="margin-top:6px;">قسم ببجي الخاص (PUBG Hub)</h2>
+          <p class="text-xs text-muted">فحص حسابك بالـ ID وتطور المستوى، مقارنة حسابين (ID vs ID)، وتحليل الأخطاء المتكررة في المباريات.</p>
+        </div>
+
+        <!-- Lookup + Trend -->
+        <div class="card stack-md">
+          <form id="pubg-lookup-form" class="flex-row">
+            <input id="pubg-id-input" class="input" style="max-width:240px; font-family:monospace;" type="text" value="5148293012" required placeholder="أدخل Player ID" />
+            <input id="pubg-nick-input" class="input" style="max-width:240px;" type="text" value="Bishr_Sniper" placeholder="الاسم داخل اللعبة" />
+            <button type="submit" class="btn btn-primary">🔍 فحص الحساب</button>
+          </form>
+
+          <div class="split-12">
+            <div id="pubg-profile-card" class="col-5 subcard stack-sm"></div>
+            <div class="col-7 subcard stack-sm">
+              <h4 class="text-xs" style="font-weight:800;">تطور معدل K/D والتصنيف عبر الفترات</h4>
+              <div id="pubg-svg-chart" style="width:100%; min-height:190px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ID vs ID Comparison -->
+        <div class="card stack-md">
+          <h3 class="text-sm" style="font-weight:800;">⚔️ مقارنة وتحليل حسابين (ID 1 vs ID 2)</h3>
+          <form id="pubg-cmp-form" class="grid-3">
+            <input id="pubg-cmp-id1" class="input" style="font-family:monospace;" type="text" value="5148293012" required placeholder="ID الحساب الأول" />
+            <input id="pubg-cmp-id2" class="input" style="font-family:monospace;" type="text" value="5982104471" required placeholder="ID الحساب الثاني" />
+            <button type="submit" class="btn btn-primary">📊 مقارنة وتحليل</button>
+          </form>
+          <div id="pubg-cmp-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Mistakes Log -->
+        <div class="split-12">
+          <form id="pubg-mistake-form" class="col-5 card stack-sm">
+            <h3 class="text-sm" style="font-weight:800;">📝 تسجيل خطأ بعد المباراة</h3>
+            <select id="pubg-mistake-select" class="input">
+              <option value="البش الفردي بدون إسناد">البش الفردي بدون إسناد</option>
+              <option value="التأخر في دخول الزون">التأخر في دخول الزون</option>
+              <option value="تمركز مكشوف / ضعف كفر">تمركز مكشوف / ضعف كفر</option>
+              <option value="تسرع في المواجهة أو القنابل">تسرع في المواجهة أو القنابل</option>
+              <option value="إهدار وقت اللوت">إهدار وقت اللوت</option>
+            </select>
+            <input id="pubg-mistake-note" class="input" type="text" placeholder="ملاحظة قصيرة عن الموقف..." />
+            <button type="submit" class="btn btn-primary">إضافة إلى سجل الأخطاء</button>
+          </form>
+
+          <div class="col-7 card stack-sm">
+            <h3 class="text-sm" style="font-weight:800;">🔎 أكثر الأخطاء تكراراً في مبارياتك</h3>
+            <div id="pubg-mistakes-bars" class="stack-sm"></div>
+            <div id="pubg-mistakes-list" class="stack-sm" style="border-top:1px solid var(--border-color); padding-top:10px; max-height:140px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. قسم الصحة والنشاط البدني ==================== -->
+      <section id="sec-health" class="app-section hidden stack-md">
+        <div class="card">
+          <span class="badge badge-accent">القسم 09 • النشاط البدني والتغذية</span>
+          <h2 class="text-xl" style="margin-top:6px;">قسم الصحة والنشاط البدني</h2>
+          <p class="text-xs text-muted">رياضة وأعمال اليوم الصحية، سجل الأكل التفصيلي، ومقارنة السعرات المكتسبة مقابل المحروقة.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <p class="text-xs text-muted">السعرات المكتسبة (الأكل)</p>
+            <p id="h-cal-in" class="text-xl" style="color:#fbbf24;">0 kcal</p>
+          </div>
+          <div class="card">
+            <p class="text-xs text-muted">السعرات المحروقة (الرياضة)</p>
+            <p id="h-cal-out" class="text-xl" style="color:#34d399;">0 kcal</p>
+          </div>
+          <div class="card">
+            <p class="text-xs text-muted">الصافي اليومي</p>
+            <p id="h-cal-net" class="text-xl text-accent">0 kcal</p>
+          </div>
+        </div>
+
+        <div class="split-12">
+          <div class="col-5 card stack-sm">
+            <h3 class="text-sm" style="font-weight:800;">🏃 أعمال ورياضة اليوم</h3>
+            <div id="health-workouts-list" class="stack-sm"></div>
+            <form id="health-workout-form" class="flex-row" style="padding-top:6px;">
+              <input id="workout-name" class="input" style="flex:1;" type="text" required placeholder="تمرين أو عادة صحية..." />
+              <input id="workout-cal" class="input" style="width:85px;" type="number" min="5" max="1500" value="120" />
+              <button type="submit" class="btn btn-primary">+</button>
+            </form>
+          </div>
+
+          <div class="col-7 card stack-sm">
+            <h3 class="text-sm" style="font-weight:800;">🍽️ سجل الأكل التفصيلي وحساب السعرات</h3>
+            <form id="health-food-form" class="grid-3">
+              <select id="food-meal" class="input">
+                <option value="فطور">☀️ فطور</option>
+                <option value="غداء">🌤️ غداء</option>
+                <option value="عشاء">🌙 عشاء</option>
+                <option value="سناك">🍎 سناك</option>
+              </select>
+              <input id="food-name" class="input" type="text" required placeholder="الصنف والكمية" />
+              <div class="flex-row">
+                <input id="food-cal" class="input" style="flex:1;" type="number" min="5" max="3500" required placeholder="السعرات" />
+                <button type="submit" class="btn btn-primary">+</button>
+              </div>
+            </form>
+            <div id="health-foods-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 10. الإعدادات والتخصيص ==================== -->
+      <section id="sec-settings" class="app-section hidden stack-md">
+        <div class="card">
+          <span class="badge badge-accent">القسم 10 • التخصيص والحسابات</span>
+          <h2 class="text-xl" style="margin-top:6px;">الإعدادات والتخصيص</h2>
+          <p class="text-xs text-muted">تبديل الوضع الداكن والعادي، اختيار لون التطبيق، تغيير اللغة (العربية، الإنجليزية، التركية)، وإضافة حساب أو تسجيل الخروج.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card stack-md">
+            <h3 class="text-sm" style="font-weight:800;">🎨 المظهر والألوان</h3>
+            <div class="subcard flex-between">
+              <div>
+                <p class="text-xs" style="font-weight:800;">وضع الإضاءة</p>
+                <p id="settings-theme-txt" class="text-xs text-muted">الوضع الداكن (Dark Mode)</p>
+              </div>
+              <button id="toggle-theme-btn" class="btn btn-primary">تبديل الوضع</button>
+            </div>
+
+            <div>
+              <p class="text-xs" style="font-weight:800; margin-bottom:8px;">لون التطبيق الرئيسي</p>
+              <div class="flex-row">
+                <button class="btn btn-secondary accent-pick-btn" data-accent="blue">🔵 أزرق</button>
+                <button class="btn btn-secondary accent-pick-btn" data-accent="emerald">🟢 زمردي</button>
+                <button class="btn btn-secondary accent-pick-btn" data-accent="purple">🟣 بنفسجي</button>
+                <button class="btn btn-secondary accent-pick-btn" data-accent="orange">🟠 برتقالي</button>
+                <button class="btn btn-secondary accent-pick-btn" data-accent="crimson">🔴 قرمزي</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack-md">
+            <h3 class="text-sm" style="font-weight:800;">🌐 اللغة / Language / Dil</h3>
+            <div class="grid-3">
+              <button class="btn btn-primary lang-pick-btn" data-lang="ar">🇸🇦 العربية</button>
+              <button class="btn btn-secondary lang-pick-btn" data-lang="en">🇬🇧 English</button>
+              <button class="btn btn-secondary lang-pick-btn" data-lang="tr">🇹🇷 Türkçe</button>
+            </div>
+            <p id="settings-lang-note" class="subcard text-xs text-muted">
+              اللغة الحالية: العربية (RTL) — يتم تحديث العناوين والنصوص الترحيبية فوراً.
+            </p>
+          </div>
+        </div>
+
+        <div class="card stack-md">
+          <div class="flex-between">
+            <h3 class="text-sm" style="font-weight:800;">👤 إدارة الحسابات وتسجيل الخروج</h3>
+            <button id="settings-logout-btn" class="btn btn-danger">تسجيل الخروج</button>
+          </div>
+          <div id="settings-accounts-grid" class="grid-3"></div>
+          <form id="settings-add-acc-form" class="grid-3">
+            <input id="settings-new-name" class="input" type="text" required placeholder="اسم الحساب الجديد (مثال: عمر)" />
+            <input id="settings-new-email" class="input" type="email" placeholder="البريد الإلكتروني (اختياري)" />
+            <button type="submit" class="btn btn-primary">+ إضافة حساب جديد</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. SAFE STATE MANAGEMENT & UTILITIES (ZERO EXTERNAL DEPENDENCIES)
+    ===================================================================== */
+    const STORE_KEY = 'enjaz_app_state_v3';
+
+    function todayISO() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function tomorrowISO() {
+      return new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    }
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const INITIAL_STATE = {
+      loggedIn: false,
+      activeUser: { name: 'بشر الصالحاني', email: 'bishr@enjaz.app', provider: 'حساب مباشر' },
+      accounts: [
+        { name: 'بشر الصالحاني', email: 'bishr@enjaz.app', provider: 'حساب مباشر' },
+        { name: 'عمر', email: 'omar@enjaz.app', provider: 'حساب مباشر' }
+      ],
+      activeSection: 'study',
+      settings: {
+        theme: 'dark',
+        accent: 'blue',
+        lang: 'ar',
+        muted: false
+      },
+      study: {
+        selectedSubjectId: 'sub-phys',
+        tagFilter: 'ALL',
+        subjects: [
+          { id: 'sub-phys', name: 'الفيزياء' },
+          { id: 'sub-math', name: 'الرياضيات' },
+          { id: 'sub-sci', name: 'العلوم' },
+          { id: 'sub-phil', name: 'الفلسفة' }
+        ],
+        entries: [
+          { id: 'e-1', subjectId: 'sub-phys', lesson: 'الوحدة 1 — الحركة والقوى', title: 'ملخص قوانين نيوتن.pdf', type: 'PDF', tag: 'مهم للامتحان', note: 'مع مسائل محلولة' },
+          { id: 'e-2', subjectId: 'sub-math', lesson: 'الوحدة 2 — النهايات والاشتقاق', title: 'قواعد الاشتقاق الأساسية', type: 'صورة', tag: 'مراجعة سريعة', note: 'مخطط القوانين' }
+        ]
+      },
+      prayers: {
+        chartMode: 'weekly',
+        byDate: {
+          [todayISO()]: {
+            Fajr: { done: true, manner: 'mosque', timing: 'ontime', reminder: true },
+            Dhuhr: { done: true, manner: 'group', timing: 'ontime', reminder: true },
+            Asr: { done: false, manner: 'mosque', timing: 'ontime', reminder: true },
+            Maghrib: { done: false, manner: 'mosque', timing: 'ontime', reminder: true },
+            Isha: { done: false, manner: 'mosque', timing: 'ontime', reminder: true }
+          }
+        },
+        weeklyPct: [80, 100, 80, 60, 100, 80, 40]
+      },
+      chess: {
+        puzzleRating: 1350
+      },
+      assistant: {
+        selected: 'abdo',
+        tasks: [
+          { id: 't-1', title: 'مراجعة درس الفيزياء وحل التمارين', time: '22:30', priority: 'عالية', done: false, reminded: false },
+          { id: 't-2', title: 'تمرين إطالة وظهر لمدة 10 دقائق', time: '23:15', priority: 'متوسطة', done: false, reminded: false }
+        ]
+      },
+      games: {
+        snakeBest: 40,
+        g2048Best: 128,
+        tttWins: { X: 1, O: 0 }
+      },
+      gaming: {
+        dailyLimit: 2.5,
+        logs: [
+          { id: 'g-1', game: 'PUBG Mobile', hours: 1.5, date: todayISO() },
+          { id: 'g-2', game: 'Minecraft', hours: 0.5, date: todayISO() }
+        ],
+        weeklyHours: [1.5, 2.0, 1.0, 2.5, 1.5, 2.8, 2.0]
+      },
+      homework: {
+        filter: 'ALL',
+        items: [
+          { id: 'hw-1', subject: 'الرياضيات', title: 'حل تمارين الاشتقاق صفحة 42', due: todayISO(), status: 'قيد التنفيذ' },
+          { id: 'hw-2', subject: 'الفيزياء', title: 'تلخيص درس الطاقة الحركية', due: tomorrowISO(), status: 'لم يتم' },
+          { id: 'hw-3', subject: 'العلوم', title: 'رسم بنية الخلية', due: todayISO(), status: 'تم الإنجاز' }
+        ]
+      },
+      pubg: {
+        playerId: '5148293012',
+        nickname: 'Bishr_Sniper',
+        rank: 'Ace Dominator',
+        kd: 4.35,
+        winRate: '24.5%',
+        avgDamage: 642,
+        trendKd: [2.8, 3.3, 3.9, 4.35],
+        mistakes: [
+          { id: 'm-1', type: 'البش الفردي بدون إسناد', note: 'بشّيت على مبنى قبل وصول الفريق', date: todayISO() },
+          { id: 'm-2', type: 'التأخر في دخول الزون', note: 'الاشتباك خارج الزون الرابع', date: todayISO() }
+        ]
+      },
+      health: {
+        workouts: [
+          { id: 'w-1', title: 'تمارين إطالة ورقبة وظهر (10 دقائق)', cal: 65, done: true },
+          { id: 'w-2', title: 'مشي سريع أو هرولة (20 دقيقة)', cal: 180, done: false },
+          { id: 'w-3', title: 'شرب 8 أكواب ماء خلال اليوم', cal: 0, done: true }
+        ],
+        foods: [
+          { id: 'f-1', meal: 'فطور', name: 'بيضتان + خبز أسمر + شاي', cal: 340 },
+          { id: 'f-2', meal: 'غداء', name: 'أرز + صدر دجاج مشوي + سلطة', cal: 680 }
+        ]
+      }
+    };
+
+    let state = loadState();
+    let pendingStudyFileUrl = '';
+    let pendingStudyFileName = '';
+    let lastReminderSpeech = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(INITIAL_STATE));
+        const parsed = JSON.parse(raw);
+        return mergeDeep(JSON.parse(JSON.stringify(INITIAL_STATE)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(INITIAL_STATE));
+      }
+    }
+
+    function mergeDeep(target, src) {
+      for (const k in src) {
+        if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) {
+          if (!target[k]) target[k] = {};
+          mergeDeep(target[k], src[k]);
+        } else if (src[k] !== undefined) {
+          target[k] = src[k];
+        }
+      }
+      return target;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors gracefully
+      }
+      updateTopKPIs();
+    }
+
+    function toast(msg) {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = 'toast-item';
+      div.innerHTML = `<span>${esc(msg)}</span><button type="button" style="opacity:0.7;">✕</button>`;
+      div.querySelector('button').addEventListener('click', () => div.remove());
+      box.appendChild(div);
+      setTimeout(() => { if (div.parentNode) div.remove(); }, 3500);
+    }
+
+    /* =====================================================================
+       2. CUSTOM SELF-CONTAINED SVG CHARTS (NO EXTERNAL CHART LIBRARIES)
+    ===================================================================== */
+    function renderBarSVG(containerId, labels, values, colors, maxVal, unitSuffix) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const W = 440, H = 210, padL = 34, padR = 14, padT = 20, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const top = maxVal || Math.max(10, ...values) * 1.15;
+      const count = Math.max(1, values.length);
+      const barW = Math.min(44, (plotW / count) * 0.56);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">`;
+      // Grid lines
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        const val = Math.round(top - (top * i) / 4);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${val}</text>`;
+      }
+
+      values.forEach((v, idx) => {
+        const cx = padL + (plotW / count) * (idx + 0.5);
+        const h = Math.max(2, (v / top) * plotH);
+        const y = padT + plotH - h;
+        const fill = Array.isArray(colors) ? colors[idx % colors.length] : colors;
+        svg += `<rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${fill}" />`;
+        svg += `<text x="${cx}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="bold" fill="#e2e8f0">${v}${unitSuffix || ''}</text>`;
+        svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#94a3b8">${esc(labels[idx] || '')}</text>`;
+      });
+
+      svg += `</svg>`;
+      el.innerHTML = svg;
+    }
+
+    function renderLineSVG(containerId, labels, values, color) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const W = 440, H = 195, padL = 36, padR = 18, padT = 22, padB = 32;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = Math.min(...values) * 0.9;
+      const maxV = Math.max(...values) * 1.08 || 10;
+      const span = Math.max(1, maxV - minV);
+
+      const pts = values.map((v, i) => {
+        const x = padL + (values.length === 1 ? plotW / 2 : (plotW * i) / (values.length - 1));
+        const y = padT + plotH - ((v - minV) / span) * plotH;
+        return { x, y, v, lbl: labels[i] || '' };
+      });
+
+      const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+      const area = `${pts[0].x},${padT + plotH} ${poly} ${pts[pts.length - 1].x},${padT + plotH}`;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">`;
+      svg += `<polygon points="${area}" fill="${color}" fill-opacity="0.16" />`;
+      svg += `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
+      pts.forEach(p => {
+        svg += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${color}" stroke="#0f172a" stroke-width="1.5" />`;
+        svg += `<text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="10" font-weight="bold" fill="#f8fafc">${p.v}</text>`;
+        svg += `<text x="${p.x}" y="${H - 9}" text-anchor="middle" font-size="10" fill="#94a3b8">${esc(p.lbl)}</text>`;
+      });
+      svg += `</svg>`;
+      el.innerHTML = svg;
+    }
+
+    function renderGroupedBarSVG(containerId, labels, s1, s2, name1, name2, c1, c2) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const W = 420, H = 205, padL = 36, padR = 14, padT = 24, padB = 32;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const top = Math.max(100, ...s1, ...s2) * 1.1;
+      const count = labels.length;
+      const bw = 18;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">`;
+      svg += `<rect x="${padL}" y="4" width="10" height="10" rx="2" fill="${c1}" /><text x="${padL + 15}" y="13" font-size="10" fill="#e2e8f0">${esc(name1)}</text>`;
+      svg += `<rect x="${padL + 115}" y="4" width="10" height="10" rx="2" fill="${c2}" /><text x="${padL + 130}" y="13" font-size="10" fill="#e2e8f0">${esc(name2)}</text>`;
+
+      labels.forEach((lbl, idx) => {
+        const cx = padL + (plotW / count) * (idx + 0.5);
+        const h1 = Math.max(2, (s1[idx] / top) * plotH);
+        const h2 = Math.max(2, (s2[idx] / top) * plotH);
+        svg += `<rect x="${cx - bw - 2}" y="${padT + plotH - h1}" width="${bw}" height="${h1}" rx="4" fill="${c1}" />`;
+        svg += `<rect x="${cx + 2}" y="${padT + plotH - h2}" width="${bw}" height="${h2}" rx="4" fill="${c2}" />`;
+        svg += `<text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="10" fill="#94a3b8">${esc(lbl)}</text>`;
+      });
+      svg += `</svg>`;
+      el.innerHTML = svg;
+    }
+
+    function getAccentHex() {
+      const map = { blue: '#3b82f6', emerald: '#10b981', purple: '#a855f7', orange: '#f97316', crimson: '#ef4444' };
+      return map[state.settings.accent] || '#3b82f6';
+    }
+
+    /* =====================================================================
+       3. LOGIN, TOP PERSISTENT BAR & NAVIGATION
+    ===================================================================== */
+    const NAV_ITEMS = [
+      { id: 'study', icon: '📚', ar: 'الدراسة والمراجع', en: 'Study Archive', tr: 'Ders Arşivi' },
+      { id: 'prayers', icon: '🕌', ar: 'الصلوات', en: 'Prayers', tr: 'Namaz Takibi' },
+      { id: 'chess', icon: '♟️', ar: 'الشطرنج 🏆', en: 'Chess Pro', tr: 'Satranç' },
+      { id: 'assistants', icon: '🤖', ar: 'Abdo و سميرة', en: 'Abdo & Samira', tr: 'Abdo & Samira' },
+      { id: 'games', icon: '🕹️', ar: 'الألعاب', en: 'Mini-Games', tr: 'Oyunlar' },
+      { id: 'gaming', icon: '🎮', ar: 'وقت اللعب', en: 'Play Time', tr: 'Oyun Süresi' },
+      { id: 'homework', icon: '📝', ar: 'الواجبات', en: 'Homework', tr: 'Ödevler' },
+      { id: 'pubg', icon: '🔫', ar: 'ببجي (PUBG)', en: 'PUBG Hub', tr: 'PUBG Merkezi' },
+      { id: 'health', icon: '🥗', ar: 'الصحة والسعرات', en: 'Health & Diet', tr: 'Sağlık' },
+      { id: 'settings', icon: '⚙️', ar: 'الإعدادات', en: 'Settings', tr: 'Ayarlar' }
+    ];
+
+    function formatGreeting(name) {
+      const n = (name || '').trim() || 'بشر الصالحاني';
+      return n === 'عمر' ? 'أهلاً وسهلاً عمر' : `مرحباً ${n}`;
+    }
+
+    function loginUser(name, email, provider) {
+      const cleanName = (name || '').trim() || 'بشر الصالحاني';
+      const cleanEmail = (email || '').trim() || 'user@enjaz.app';
+      state.activeUser = { name: cleanName, email: cleanEmail, provider: provider || 'حساب مباشر' };
+      state.loggedIn = true;
+
+      const idx = state.accounts.findIndex(a => a.name.toLowerCase() === cleanName.toLowerCase());
+      if (idx === -1) state.accounts.push({ ...state.activeUser });
+      else state.accounts[idx] = { ...state.activeUser };
+
+      saveState();
+      showAppShell();
+      toast(`${formatGreeting(cleanName)}! تم الدخول إلى إنجاز.`);
+      speakAssistant(formatGreeting(cleanName));
+    }
+
+    function renderLoginSaved() {
+      const box = document.getElementById('login-saved-list');
+      box.innerHTML = '';
+      state.accounts.forEach(acc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-secondary';
+        btn.style.padding = '6px 12px';
+        btn.style.minHeight = '34px';
+        btn.textContent = `👤 ${acc.name}`;
+        btn.addEventListener('click', () => loginUser(acc.name, acc.email, acc.provider));
+        box.appendChild(btn);
+      });
+    }
+
+    function updateTopHeader() {
+      const lang = state.settings.lang || 'ar';
+      const name = state.activeUser?.name || 'بشر الصالحاني';
+      const prefix = { ar: 'أهلاً', en: 'Welcome,', tr: 'Hoş geldin,' }[lang] || 'أهلاً';
+      const sub = {
+        ar: 'تطبيق إنجاز • مركزك الشخصي المتكامل لتحقيق أهدافك',
+        en: 'Enjaz App • Your All-in-One Personal Command Center',
+        tr: 'Enjaz Uygulaması • Kişisel Komuta Merkeziniz'
+      }[lang];
+      document.getElementById('top-welcome-text').textContent = `${prefix} ${name}`;
+      document.getElementById('top-sub-text').textContent = sub;
+      document.getElementById('top-provider-badge').textContent = state.activeUser?.provider || 'نشط';
+    }
+
+    function renderNavigation() {
+      const nav = document.getElementById('main-nav');
+      const lang = state.settings.lang || 'ar';
+      nav.innerHTML = '';
+      NAV_ITEMS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nav-pill ${state.activeSection === item.id ? 'active' : ''}`;
+        btn.innerHTML = `<span>${item.icon}</span><span>${esc(item[lang] || item.ar)}</span>`;
+        btn.addEventListener('click', () => switchSection(item.id));
+        nav.appendChild(btn);
+      });
+    }
+
+    function switchSection(secId) {
+      state.activeSection = secId;
+      saveState();
+      renderNavigation();
+
+      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`sec-${secId}`);
+      if (target) target.classList.remove('hidden');
+
+      if (secId === 'prayers') renderPrayers();
+      if (secId === 'chess') renderChessAll();
+      if (secId === 'assistants') renderAssistants();
+      if (secId === 'games') startSnake();
+      if (secId === 'gaming') renderGaming();
+      if (secId === 'homework') renderHomework();
+      if (secId === 'pubg') renderPubg();
+      if (secId === 'health') renderHealth();
+      if (secId === 'settings') renderSettings();
+    }
+
+    function updateTopKPIs() {
+      const today = todayISO();
+      const dayP = state.prayers.byDate[today] || {};
+      const doneP = Object.values(dayP).filter(v => v && v.done).length;
+      document.getElementById('kpi-prayers').textContent = `${doneP} / 5`;
+
+      const totalT = state.assistant.tasks.length;
+      const doneT = state.assistant.tasks.filter(t => t.done).length;
+      document.getElementById('kpi-tasks').textContent = `${doneT} / ${totalT}`;
+
+      const hrs = state.gaming.logs.filter(l => l.date === today).reduce((a, b) => a + Number(b.hours || 0), 0);
+      document.getElementById('kpi-gaming').textContent = `${hrs.toFixed(1)} س`;
+
+      const calIn = state.health.foods.reduce((a, b) => a + Number(b.cal || 0), 0);
+      const calOut = state.health.workouts.filter(w => w.done).reduce((a, b) => a + Number(b.cal || 0), 0);
+      document.getElementById('kpi-calories').textContent = `${calIn - calOut} kcal`;
+    }
+
+    /* =====================================================================
+       4. SECTION 01: STUDY ARCHIVE
+    ===================================================================== */
+    function renderStudy() {
+      const subList = document.getElementById('study-subjects-list');
+      const subSelect = document.getElementById('study-subject-select');
+      const entriesBox = document.getElementById('study-entries-list');
+      const search = (document.getElementById('study-search').value || '').trim().toLowerCase();
+
+      if (!state.study.subjects.some(s => s.id === state.study.selectedSubjectId) && state.study.subjects.length) {
+        state.study.selectedSubjectId = state.study.subjects[0].id;
+      }
+
+      subList.innerHTML = '';
+      subSelect.innerHTML = '';
+      state.study.subjects.forEach(sub => {
+        const count = state.study.entries.filter(e => e.subjectId === sub.id).length;
+        const active = sub.id === state.study.selectedSubjectId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn ${active ? 'btn-primary' : 'btn-secondary'}`;
+        btn.style.width = '100%';
+        btn.style.justifyContent = 'space-between';
+        btn.innerHTML = `<span>📘 ${esc(sub.name)}</span><span class="badge" style="background:rgba(0,0,0,0.2);">${count}</span>`;
+        btn.addEventListener('click', () => {
+          state.study.selectedSubjectId = sub.id;
+          saveState();
+          renderStudy();
+        });
+        subList.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = sub.id;
+        opt.textContent = sub.name;
+        if (active) opt.selected = true;
+        subSelect.appendChild(opt);
+      });
+
+      const activeSub = state.study.subjects.find(s => s.id === state.study.selectedSubjectId);
+      document.getElementById('study-active-subject-badge').textContent = `المادة: ${activeSub ? activeSub.name : 'الكل'}`;
+
+      const filtered = state.study.entries.filter(e => {
+        const matchSub = !search ? e.subjectId === state.study.selectedSubjectId : true;
+        const matchTag = state.study.tagFilter === 'ALL' || e.tag === state.study.tagFilter;
+        const matchText = !search ||
+          e.title.toLowerCase().includes(search) ||
+          e.lesson.toLowerCase().includes(search) ||
+          (e.note || '').toLowerCase().includes(search);
+        return matchSub && matchTag && matchText;
+      });
+
+      entriesBox.innerHTML = '';
+      if (!filtered.length) {
+        entriesBox.innerHTML = `<div class="card text-xs text-muted" style="text-align:center;">لا توجد ملفات مطابقة في هذه المادة حالياً.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const subObj = state.study.subjects.find(s => s.id === item.subjectId);
+        const card = document.createElement('div');
+        card.className = 'card flex-between';
+        card.innerHTML = `
+          <div class="stack-sm" style="gap:4px;">
+            <div class="flex-row">
+              <span class="badge badge-accent">${esc(subObj ? subObj.name : '')}</span>
+              <span class="badge badge-success">${esc(item.type)}</span>
+              <span class="badge badge-warn">${esc(item.tag)}</span>
+            </div>
+            <h4 class="text-sm" style="font-weight:800;">${esc(item.title)}</h4>
+            <p class="text-xs text-muted">📂 ${esc(item.lesson)} ${item.note ? '• ' + esc(item.note) : ''}</p>
+          </div>
+          <div class="flex-row">
+            ${item.fileUrl ? `<a href="${item.fileUrl}" target="_blank" rel="noopener" class="btn btn-soft" style="padding:6px 12px; min-height:34px; text-decoration:none;">فتح الملف</a>` : ''}
+            <button type="button" class="btn btn-danger del-entry-btn" style="padding:6px 10px; min-height:34px;">✕</button>
+          </div>
+        `;
+        card.querySelector('.del-entry-btn').addEventListener('click', () => {
+          state.study.entries = state.study.entries.filter(x => x.id !== item.id);
+          saveState();
+          renderStudy();
+        });
+        entriesBox.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       5. SECTION 02: PRAYER TRACKER (CONGREGATION, MOSQUE, ON-TIME / QADA)
+    ===================================================================== */
+    const PRAYERS_LIST = [
+      { key: 'Fajr', ar: 'الفجر', time: '05:10 ص' },
+      { key: 'Dhuhr', ar: 'الظهر', time: '12:15 م' },
+      { key: 'Asr', ar: 'العصر', time: '03:15 م' },
+      { key: 'Maghrib', ar: 'المغرب', time: '05:35 م' },
+      { key: 'Isha', ar: 'العشاء', time: '07:05 م' }
+    ];
+
+    function getPrayerDay(dateStr) {
+      if (!state.prayers.byDate[dateStr]) {
+        state.prayers.byDate[dateStr] = {
+          Fajr: { done: false, manner: 'mosque', timing: 'ontime' },
+          Dhuhr: { done: false, manner: 'mosque', timing: 'ontime' },
+          Asr: { done: false, manner: 'mosque', timing: 'ontime' },
+          Maghrib: { done: false, manner: 'mosque', timing: 'ontime' },
+          Isha: { done: false, manner: 'mosque', timing: 'ontime' }
+        };
+      }
+      return state.prayers.byDate[dateStr];
+    }
+
+    function renderPrayers() {
+      const dateInput = document.getElementById('prayer-date');
+      if (!dateInput.value) dateInput.value = todayISO();
+      const dateStr = dateInput.value;
+      const dayObj = getPrayerDay(dateStr);
+
+      let done = 0, mosque = 0, group = 0, solo = 0, ontime = 0, qada = 0;
+      PRAYERS_LIST.forEach(p => {
+        const r = dayObj[p.key];
+        if (r && r.done) {
+          done++;
+          if (r.manner === 'mosque') mosque++;
+          else if (r.manner === 'group') group++;
+          else solo++;
+          if (r.timing === 'qada') qada++;
+          else ontime++;
+        }
+      });
+
+      const pct = Math.round((done / 5) * 100);
+      document.getElementById('prayer-day-badge').textContent = `${done} / 5 (${pct}%)`;
+      document.getElementById('p-kpi-mosque').textContent = `${mosque} صلوات`;
+      document.getElementById('p-kpi-group').textContent = `${group} صلوات`;
+      document.getElementById('p-kpi-solo').textContent = `${solo} صلوات`;
+      document.getElementById('p-kpi-timing').textContent = `${ontime} وقتها / ${qada} قضاء`;
+
+      const container = document.getElementById('prayers-container');
+      container.innerHTML = '';
+
+      PRAYERS_LIST.forEach(p => {
+        const rec = dayObj[p.key] || { done: false, manner: 'mosque', timing: 'ontime' };
+        const row = document.createElement('div');
+        row.className = 'subcard stack-sm';
+        row.innerHTML = `
+          <div class="flex-between">
+            <div class="flex-row">
+              <button type="button" class="btn ${rec.done ? 'btn-soft' : 'btn-danger'} p-toggle-btn" style="padding:6px 11px; min-height:36px;">
+                ${rec.done ? '✅' : '❌'}
+              </button>
+              <div>
+                <p class="text-sm" style="font-weight:800;">${p.ar}</p>
+                <p class="text-xs text-muted">${p.time} • ${rec.done ? 'تمت الصلاة' : 'لم أصلِّ بعد'}</p>
+              </div>
+            </div>
+            <button type="button" class="btn ${rec.done ? 'btn-secondary' : 'btn-primary'} p-toggle-btn" style="padding:6px 12px; min-height:34px;">
+              ${rec.done ? 'تعديل' : 'صليت ✅'}
+            </button>
+          </div>
+          ${rec.done ? `
+            <div class="flex-between" style="border-top:1px solid var(--border-color); padding-top:8px;">
+              <div class="flex-row">
+                <button type="button" class="btn ${rec.manner === 'mosque' ? 'btn-primary' : 'btn-secondary'} p-manner-btn" data-val="mosque" style="padding:4px 9px; min-height:28px; font-size:0.74rem;">🕌 بالمسجد</button>
+                <button type="button" class="btn ${rec.manner === 'group' ? 'btn-primary' : 'btn-secondary'} p-manner-btn" data-val="group" style="padding:4px 9px; min-height:28px; font-size:0.74rem;">👥 جماعة</button>
+                <button type="button" class="btn ${rec.manner === 'solo' ? 'btn-primary' : 'btn-secondary'} p-manner-btn" data-val="solo" style="padding:4px 9px; min-height:28px; font-size:0.74rem;">🧍 منفردة</button>
+              </div>
+              <div class="flex-row">
+                <button type="button" class="btn ${rec.timing !== 'qada' ? 'btn-soft' : 'btn-secondary'} p-time-btn" data-val="ontime" style="padding:4px 9px; min-height:28px; font-size:0.74rem;">⏰ على وقتها</button>
+                <button type="button" class="btn ${rec.timing === 'qada' ? 'btn-danger' : 'btn-secondary'} p-time-btn" data-val="qada" style="padding:4px 9px; min-height:28px; font-size:0.74rem;">⏳ قضاءً</button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        row.querySelectorAll('.p-toggle-btn').forEach(b => b.addEventListener('click', () => {
+          rec.done = !rec.done;
+          if (dateStr === todayISO()) {
+            const c = PRAYERS_LIST.filter(x => dayObj[x.key]?.done).length;
+            state.prayers.weeklyPct[state.prayers.weeklyPct.length - 1] = Math.round((c / 5) * 100);
+          }
+          saveState();
+          renderPrayers();
+        }));
+
+        row.querySelectorAll('.p-manner-btn').forEach(b => b.addEventListener('click', () => {
+          rec.manner = b.dataset.val;
+          saveState();
+          renderPrayers();
+        }));
+
+        row.querySelectorAll('.p-time-btn').forEach(b => b.addEventListener('click', () => {
+          rec.timing = b.dataset.val;
+          saveState();
+          renderPrayers();
+        }));
+
+        container.appendChild(row);
+      });
+
+      const mode = state.prayers.chartMode || 'weekly';
+      const accent = getAccentHex();
+      if (mode === 'manner') {
+        document.getElementById('prayer-chart-caption').textContent = 'توزيع الأداء (المسجد / جماعة / منفردة)';
+        renderBarSVG('prayer-svg-chart', ['بالمسجد 🕌', 'جماعة 👥', 'منفردة 🧍'], [mosque, group, solo], ['#10b981', accent, '#f59e0b'], 5, '');
+      } else if (mode === 'timing') {
+        document.getElementById('prayer-chart-caption').textContent = 'توزيع التوقيت (على وقتها / قضاءً)';
+        renderBarSVG('prayer-svg-chart', ['على وقتها ⏰', 'قضاءً ⏳'], [ontime, qada], ['#10b981', '#ef4444'], 5, '');
+      } else {
+        document.getElementById('prayer-chart-caption').textContent = 'نسبة الالتزام الأسبوعي (%)';
+        renderBarSVG('prayer-svg-chart', ['سبت', 'أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'], state.prayers.weeklyPct, accent, 100, '%');
+      }
+    }
+
+    /* =====================================================================
+       6. SECTION 03: CHESS HUB PRO (LEGAL ENGINE + EVAL BAR + COMPARE)
+    ===================================================================== */
+    const CHESS_GLYPHS = {
+      wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',
+      bK: '♚', bQ: '♛', bR: '♜', bB: '♝', bN: '♞', bP: '♟'
+    };
+
+    const START_BOARD = [
+      ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+      ['bP','bP','bP','bP','bP','bP','bP','bP'],
+      [null,null,null,null,null,null,null,null],
+      [null,null,null,null,null,null,null,null],
+      [null,null,null,null,null,null,null,null],
+      [null,null,null,null,null,null,null,null],
+      ['wP','wP','wP','wP','wP','wP','wP','wP'],
+      ['wR','wN','wB','wQ','wK','wB','wN','wR']
+    ];
+
+    const OPENINGS = [
+      { seq: ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5'], name: 'افتتاحية روي لوبيز (Ruy Lopez — C60)' },
+      { seq: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4'], name: 'الافتتاحية الإيطالية (Italian Game — C50)' },
+      { seq: ['e4', 'c5'], name: 'الدفاع الصقلي (Sicilian Defense — B20)' },
+      { seq: ['e4', 'e6'], name: 'الدفاع الفرنسي (French Defense — C00)' },
+      { seq: ['e4', 'c6'], name: 'دفاع كارو-كان (Caro-Kann — B10)' },
+      { seq: ['d4', 'd5', 'c4'], name: 'مناورة الوزير (Queen\'s Gambit — D06)' },
+      { seq: ['d4', 'Nf6'], name: 'الدفاع الهندي (Indian Defense — A45)' },
+      { seq: ['e4', 'e5'], name: 'الافتتاح المفتوح (Open Game — C20)' },
+      { seq: ['e4'], name: 'افتتاحية بيدق الملك (King\'s Pawn — B00)' },
+      { seq: ['d4'], name: 'افتتاحية بيدق الوزير (Queen\'s Pawn — A40)' }
+    ];
+
+    const TACTIC_PUZZLES = [
+      {
+        title: 'الشوكة الملكية بالحصان (Knight Fork)',
+        desc: 'الأبيض يلعب: حرّك الحصان من e5 إلى f7 لمهاجمة الملك والوزير معاً!',
+        sol: 'النقلة الفائزة: Nxf7! شوكة مزدوجة على الملك الأسود والوزير.',
+        move: { fr: 3, fc: 4, tr: 1, tc: 5 },
+        board: [
+          [null,null,null,null,'bK',null,null,'bR'],
+          [null,null,null,'bQ','bP',null,'bP','bP'],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,'wN',null,null,null],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,null,null,null,null],
+          ['wP','wP',null,null,null,'wP','wP','wP'],
+          [null,null,null,null,'wK',null,null,'wR']
+        ]
+      },
+      {
+        title: 'كش مات الصف الخلفي (Back Rank Mate)',
+        desc: 'الأبيض يلعب: نفّذ كش مات بالقلعة في الصف الثامن!',
+        sol: 'النقلة الفائزة: Re8# — كش مات مباشر لعدم وجود متنفس للملك.',
+        move: { fr: 4, fc: 4, tr: 0, tc: 4 },
+        board: [
+          [null,null,null,null,null,'bR','bK',null],
+          [null,null,null,null,null,'bP','bP','bP'],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,'wR',null,null,null],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,null,'wP','wP','wP'],
+          [null,null,null,null,null,null,'wK',null]
+        ]
+      }
+    ];
+
+    let chess = {
+      mode: 'coach',
+      board: START_BOARD.map(r => [...r]),
+      turn: 'w',
+      selected: null,
+      lastMove: null,
+      pgn: [],
+      annotated: [],
+      historyStack: [],
+      puzzleIndex: 0,
+      clockOn: false,
+      clocks: { w: 300, b: 300 }
+    };
+
+    setInterval(() => {
+      if (!chess.clockOn || state.activeSection !== 'chess') return;
+      if (chess.clocks[chess.turn] > 0) {
+        chess.clocks[chess.turn]--;
+        updateChessClockUI();
+        if (chess.clocks[chess.turn] === 0) {
+          chess.clockOn = false;
+          toast(`انتهى وقت ${chess.turn === 'w' ? 'الأبيض' : 'الأسود'}!`);
+        }
+      }
+    }, 1000);
+
+    function updateChessClockUI() {
+      const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      document.getElementById('clock-w-val').textContent = fmt(chess.clocks.w);
+      document.getElementById('clock-b-val').textContent = fmt(chess.clocks.b);
+      document.getElementById('clock-w-card').style.borderColor = chess.turn === 'w' && chess.clockOn ? 'var(--accent)' : 'var(--border-color)';
+      document.getElementById('clock-b-card').style.borderColor = chess.turn === 'b' && chess.clockOn ? 'var(--accent)' : 'var(--border-color)';
+    }
+
+    function inBounds(r, c) {
+      return r >= 0 && r < 8 && c >= 0 && c < 8;
+    }
+
+    function getRawMoves(board, r, c) {
+      const p = board[r][c];
+      if (!p) return [];
+      const side = p[0], kind = p[1], list = [];
+
+      const slide = dirs => {
+        dirs.forEach(([dr, dc]) => {
+          let nr = r + dr, nc = c + dc;
+          while (inBounds(nr, nc)) {
+            if (!board[nr][nc]) list.push([nr, nc]);
+            else {
+              if (board[nr][nc][0] !== side) list.push([nr, nc]);
+              break;
+            }
+            nr += dr; nc += dc;
+          }
+        });
+      };
+
+      if (kind === 'P') {
+        const dir = side === 'w' ? -1 : 1;
+        const start = side === 'w' ? 6 : 1;
+        if (inBounds(r + dir, c) && !board[r + dir][c]) {
+          list.push([r + dir, c]);
+          if (r === start && !board[r + 2 * dir][c]) list.push([r + 2 * dir, c]);
+        }
+        [-1, 1].forEach(dc => {
+          if (inBounds(r + dir, c + dc) && board[r + dir][c + dc] && board[r + dir][c + dc][0] !== side) {
+            list.push([r + dir, c + dc]);
+          }
+        });
+      } else if (kind === 'N') {
+        [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
+          const nr = r + dr, nc = c + dc;
+          if (inBounds(nr, nc) && (!board[nr][nc] || board[nr][nc][0] !== side)) list.push([nr, nc]);
+        });
+      } else if (kind === 'B') slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
+      else if (kind === 'R') slide([[-1,0],[1,0],[0,-1],[0,1]]);
+      else if (kind === 'Q') slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+      else if (kind === 'K') {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (!dr && !dc) continue;
+            const nr = r + dr, nc = c + dc;
+            if (inBounds(nr, nc) && (!board[nr][nc] || board[nr][nc][0] !== side)) list.push([nr, nc]);
+          }
+        }
+      }
+      return list;
+    }
+
+    function isKingInCheck(board, side) {
+      let kr = -1, kc = -1;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c] === side + 'K') { kr = r; kc = c; }
+        }
+      }
+      if (kr === -1) return false;
+      const enemy = side === 'w' ? 'b' : 'w';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c]?.startsWith(enemy)) {
+            if (getRawMoves(board, r, c).some(([tr, tc]) => tr === kr && tc === kc)) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function getLegalMoves(board, r, c) {
+      const p = board[r][c];
+      if (!p) return [];
+      const side = p[0];
+      return getRawMoves(board, r, c).filter(([tr, tc]) => {
+        const copy = board.map(row => [...row]);
+        copy[tr][tc] = copy[r][c];
+        copy[r][c] = null;
+        return !isKingInCheck(copy, side);
+      });
+    }
+
+    function sqName(r, c) {
+      return 'abcdefgh'[c] + (8 - r);
+    }
+
+    function renderChessAll() {
+      const boardEl = document.getElementById('chess-board-grid');
+      const legal = chess.selected ? getLegalMoves(chess.board, chess.selected.r, chess.selected.c) : [];
+      const legalMap = new Map(legal.map(([r, c]) => [`${r},${c}`, Boolean(chess.board[r][c])]));
+      const inCheck = isKingInCheck(chess.board, chess.turn);
+
+      document.getElementById('chess-turn-badge').textContent = chess.turn === 'w' ? '⬜ دور الأبيض' : '⬛ دور الأسود';
+      document.getElementById('chess-check-badge').classList.toggle('hidden', !inCheck);
+
+      boardEl.innerHTML = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sq = document.createElement('div');
+          sq.className = `sq ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
+          const piece = chess.board[r][c];
+          if (piece) sq.textContent = CHESS_GLYPHS[piece];
+
+          if (chess.selected && chess.selected.r === r && chess.selected.c === c) sq.classList.add('selected');
+          if (chess.lastMove && ((chess.lastMove.fr === r && chess.lastMove.fc === c) || (chess.lastMove.tr === r && chess.lastMove.tc === c))) {
+            sq.classList.add('last-move');
+          }
+          if (inCheck && piece === chess.turn + 'K') sq.classList.add('in-check');
+          if (legalMap.has(`${r},${c}`)) {
+            sq.classList.add(legalMap.get(`${r},${c}`) ? 'legal-capture' : 'legal-move');
+          }
+
+          sq.addEventListener('click', () => onChessSquareTap(r, c, legalMap.has(`${r},${c}`)));
+          boardEl.appendChild(sq);
+        }
+      }
+
+      // Opening detection
+      let foundOpen = 'الوضع الافتتاحي القياسي (Starting Position)';
+      for (const op of OPENINGS) {
+        if (op.seq.length <= chess.pgn.length && op.seq.every((m, idx) => chess.pgn[idx] === m)) {
+          foundOpen = op.name;
+          break;
+        }
+      }
+      document.getElementById('chess-opening-full').textContent = foundOpen;
+      document.getElementById('chess-opening-pill').textContent = `📖 ${foundOpen.split('(')[0].trim()}`;
+
+      // Evaluation bar
+      const weights = { Q: 9, R: 5, B: 3, N: 3, P: 1, K: 0 };
+      let mat = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = chess.board[r][c];
+          if (p) mat += p[0] === 'w' ? weights[p[1]] : -weights[p[1]];
+        }
+      }
+      const pct = Math.max(8, Math.min(92, 50 + mat * 4.5));
+      document.getElementById('eval-white-bar').style.height = `${pct}%`;
+      const scoreStr = mat > 0 ? `+${mat.toFixed(1)}` : mat.toFixed(1);
+      document.getElementById('eval-score-txt').textContent = scoreStr;
+      document.getElementById('chess-eval-summary').textContent =
+        mat > 0 ? `أفضلية الأبيض (+${mat.toFixed(1)})` : mat < 0 ? `أفضلية الأسود (${mat.toFixed(1)})` : 'تقييم: 0.0 (متوازن)';
+
+      // PGN box
+      const pgnBox = document.getElementById('chess-pgn-box');
+      if (!chess.annotated.length) {
+        pgnBox.innerHTML = '<span class="text-muted">1. ...</span>';
+      } else {
+        const chunks = [];
+        for (let i = 0; i < chess.annotated.length; i += 2) {
+          chunks.push(`<span class="badge badge-accent">${Math.floor(i / 2) + 1}. ${esc(chess.annotated[i])} ${esc(chess.annotated[i + 1] || '')}</span>`);
+        }
+        pgnBox.innerHTML = chunks.join('');
+      }
+
+      // Tactical Puzzle text
+      const puz = TACTIC_PUZZLES[chess.puzzleIndex];
+      document.getElementById('puzzle-rating-pill').textContent = `تقييم: ${state.chess.puzzleRating || 1350}`;
+      document.getElementById('puzzle-desc').textContent = `${puz.title}: ${puz.desc}`;
+      document.getElementById('puzzle-sol-text').textContent = puz.sol;
+    }
+
+    function onChessSquareTap(r, c, isLegalDest) {
+      if ((chess.mode === 'coach' || chess.mode === 'puzzle') && chess.turn !== 'w') return;
+
+      if (chess.selected && isLegalDest) {
+        makeChessMove(chess.selected.r, chess.selected.c, r, c);
+        return;
+      }
+
+      const p = chess.board[r][c];
+      if (p && p[0] === chess.turn) {
+        chess.selected = { r, c };
+      } else {
+        chess.selected = null;
+      }
+      renderChessAll();
+    }
+
+    function makeChessMove(fr, fc, tr, tc) {
+      if (chess.mode === 'puzzle') {
+        const puz = TACTIC_PUZZLES[chess.puzzleIndex];
+        if (fr === puz.move.fr && fc === puz.move.fc && tr === puz.move.tr && tc === puz.move.tc) {
+          state.chess.puzzleRating = (state.chess.puzzleRating || 1350) + 15;
+          saveState();
+          toast('🎉 أحسنت! حللت اللغز التكتيكي بنجاح (+15 نقطة)');
+          document.getElementById('chess-coach-msg').textContent = `✅ ممتاز! ${puz.sol}`;
+        } else {
+          toast('❌ نقلة غير دقيقة للغز، حاول مجدداً أو اطلب تلميحاً');
+          return;
+        }
+      }
+
+      chess.historyStack.push({
+        board: chess.board.map(r => [...r]),
+        turn: chess.turn,
+        pgn: [...chess.pgn],
+        annotated: [...chess.annotated],
+        lastMove: chess.lastMove ? { ...chess.lastMove } : null
+      });
+
+      const piece = chess.board[fr][fc];
+      const captured = chess.board[tr][tc];
+      let placed = piece;
+      if (piece === 'wP' && tr === 0) placed = 'wQ';
+      if (piece === 'bP' && tr === 7) placed = 'bQ';
+
+      chess.board[tr][tc] = placed;
+      chess.board[fr][fc] = null;
+      chess.lastMove = { fr, fc, tr, tc };
+
+      const san = piece[1] === 'P'
+        ? (captured ? `${'abcdefgh'[fc]}x${sqName(tr, tc)}` : sqName(tr, tc))
+        : `${piece[1]}${captured ? 'x' : ''}${sqName(tr, tc)}`;
+
+      chess.pgn.push(san);
+      const center = (tr === 3 || tr === 4) && (tc === 3 || tc === 4);
+      const mark = (captured || center) ? '!' : (piece[1] === 'K' && chess.pgn.length < 8 ? '?' : '');
+      chess.annotated.push(san + mark);
+
+      chess.turn = chess.turn === 'w' ? 'b' : 'w';
+      chess.selected = null;
+
+      document.getElementById('chess-quality-tag').textContent = mark === '!' ? 'نقلة قوية (!)' : mark === '?' ? 'غير دقيقة (?)' : 'نقلة جيدة';
+      document.getElementById('chess-coach-msg').textContent = captured
+        ? `نقلة ${san}${mark}: كسبت قطعة خصم وحققت تفوقاً مادياً مباشراً!`
+        : center
+        ? `نقلة ${san}${mark}: سيطرة ممتازة على مربعات المركز تفتح المجال للقطع.`
+        : `نقلة ${san}${mark}: انتشار متوازن، واصل تنسيق قطعك وحماية الملك.`;
+
+      renderChessAll();
+
+      if (chess.mode === 'coach' && chess.turn === 'b') {
+        setTimeout(runChessBot, 380);
+      }
+    }
+
+    function runChessBot() {
+      if (chess.mode !== 'coach' || chess.turn !== 'b') return;
+      const diff = document.getElementById('chess-bot-diff').value;
+      const candidates = [];
+      const val = { Q: 9, R: 5, B: 3, N: 3, P: 1, K: 0 };
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (chess.board[r][c]?.startsWith('b')) {
+            getLegalMoves(chess.board, r, c).forEach(([tr, tc]) => {
+              const target = chess.board[tr][tc];
+              const score = (target ? val[target[1]] * 10 : 0) + ((tr === 3 || tr === 4) && (tc === 3 || tc === 4) ? 2 : 0) + Math.random();
+              candidates.push({ fr: r, fc: c, tr, tc, score });
+            });
+          }
+        }
+      }
+
+      if (!candidates.length) {
+        toast('انتهى الدور! لا توجد نقلات قانونية متاحة.');
+        return;
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+      const pick = diff === 'easy'
+        ? candidates[Math.floor(Math.random() * Math.min(5, candidates.length))]
+        : candidates[0];
+
+      makeChessMove(pick.fr, pick.fc, pick.tr, pick.tc);
+    }
+
+    async function fetchChessPlayer(username) {
+      const clean = (username || 'hikaru').trim();
+      try {
+        const res = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(clean)}/stats`);
+        if (!res.ok) throw new Error('HTTP');
+        const st = await res.json();
+        const rapid = st.chess_rapid?.last?.rating || 1500;
+        const blitz = st.chess_blitz?.last?.rating || 1460;
+        const bullet = st.chess_bullet?.last?.rating || 1410;
+        const w = (st.chess_rapid?.record?.win || 0) + (st.chess_blitz?.record?.win || 0);
+        const l = (st.chess_rapid?.record?.loss || 0) + (st.chess_blitz?.record?.loss || 0);
+        return { username: clean, rapid, blitz, bullet, peak: Math.max(rapid, blitz, bullet) + 40, winPct: Math.round((w / Math.max(1, w + l)) * 100), live: true };
+      } catch (e) {
+        const seed = clean.split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
+        const rapid = 1360 + (seed % 640);
+        const blitz = 1310 + ((seed * 3) % 690);
+        const bullet = 1290 + ((seed * 5) % 660);
+        return { username: clean, rapid, blitz, bullet, peak: Math.max(rapid, blitz, bullet) + 65, winPct: 50 + (seed % 16), live: false };
+      }
+    }
+
+    async function runChessSingleLookup() {
+      const user = document.getElementById('chesscom-user-input').value.trim() || 'hikaru';
+      document.getElementById('chesscom-status-msg').textContent = `جاري تحميل بيانات ${user}...`;
+      const p = await fetchChessPlayer(user);
+      document.getElementById('chesscom-status-msg').textContent = p.live ? `✅ تم جلب بيانات ${p.username} من Chess.com` : `📊 عرض إحصائيات ${p.username}`;
+      document.getElementById('chesscom-profile-box').innerHTML = `
+        <div class="flex-between">
+          <h4 class="text-lg text-accent">@${esc(p.username)}</h4>
+          <span class="badge badge-success">نسبة الفوز ${p.winPct}%</span>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="text-align:center; padding:10px;"><p class="text-xs text-muted">Rapid</p><p class="text-lg">${p.rapid}</p></div>
+          <div class="card" style="text-align:center; padding:10px;"><p class="text-xs text-muted">Blitz</p><p class="text-lg">${p.blitz}</p></div>
+          <div class="card" style="text-align:center; padding:10px;"><p class="text-xs text-muted">Bullet</p><p class="text-lg">${p.bullet}</p></div>
+        </div>
+        <p class="text-xs text-muted">🏔️ أعلى تقييم (Peak): <strong>${p.peak}</strong></p>
+      `;
+      renderLineSVG('chesscom-svg-chart', ['قبل شهر', '3 أسابيع', 'أسبوع', 'الحالي'], [p.rapid - 85, p.rapid - 45, p.rapid - 15, p.rapid], getAccentHex());
+    }
+
+    async function runChessComparison() {
+      const u1 = document.getElementById('chess-cmp-u1').value.trim() || 'hikaru';
+      const u2 = document.getElementById('chess-cmp-u2').value.trim() || 'magnuscarlsen';
+      document.getElementById('chess-cmp-status').textContent = `جاري مقارنة ${u1} ضد ${u2}...`;
+      const [p1, p2] = await Promise.all([fetchChessPlayer(u1), fetchChessPlayer(u2)]);
+      document.getElementById('chess-cmp-status').textContent = `✅ اكتملت المقارنة بين ${p1.username} و ${p2.username}`;
+
+      const cardHTML = (p, color) => `
+        <div class="subcard stack-sm">
+          <h4 class="text-sm" style="font-weight:800; color:${color};">@${esc(p.username)}</h4>
+          <p class="text-xs">Rapid: <strong>${p.rapid}</strong> • Blitz: <strong>${p.blitz}</strong> • Bullet: <strong>${p.bullet}</strong></p>
+          <p class="text-xs text-muted">أعلى تقييم: <strong>${p.peak}</strong> • الفوز: <strong>${p.winPct}%</strong></p>
+        </div>
+      `;
+      document.getElementById('chess-cmp-cards').innerHTML = cardHTML(p1, getAccentHex()) + cardHTML(p2, '#f59e0b');
+      renderGroupedBarSVG('chess-cmp-svg', ['Rapid', 'Blitz', 'Bullet', 'Peak'], [p1.rapid, p1.blitz, p1.bullet, p1.peak], [p2.rapid, p2.blitz, p2.bullet, p2.peak], p1.username, p2.username, getAccentHex(), '#f59e0b');
+
+      const avg1 = Math.round((p1.rapid + p1.blitz + p1.bullet) / 3);
+      const avg2 = Math.round((p2.rapid + p2.blitz + p2.bullet) / 3);
+      const top = avg1 >= avg2 ? p1.username : p2.username;
+      document.getElementById('chess-cmp-summary').innerHTML = `<strong>🧠 نتيجة المقارنة:</strong> يتفوق <strong>@${esc(top)}</strong> في متوسط التقييم العام بفارق <strong>${Math.abs(avg1 - avg2)} نقطة</strong>.`;
+    }
+
+    /* =====================================================================
+       7. SECTION 04: PERSONAL ASSISTANTS (ABDO MALE VOICE & SAMIRA FEMALE)
+    ===================================================================== */
+    function getDistinctVoiceConfig(role, lang) {
+      const voices = ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : [];
+      const prefix = lang === 'en' ? 'en' : lang === 'tr' ? 'tr' : 'ar';
+      const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+      const pool = matching.length ? matching : voices;
+
+      const maleKeys = ['male', 'david', 'mark', 'james', 'george', 'tariq', 'maged', 'majed', 'hamed', 'omar', 'naayf', 'bassel', 'mehmet', 'tolga', 'guy', 'daniel'];
+      const femaleKeys = ['female', 'zira', 'susan', 'hazel', 'laila', 'salma', 'mariam', 'rana', 'zeina', 'sara', 'emel', 'yelda', 'samantha', 'victoria', 'aria'];
+
+      if (role === 'abdo') {
+        const male = pool.find(v => maleKeys.some(k => v.name.toLowerCase().includes(k)));
+        const nonFemale = pool.find(v => !femaleKeys.some(k => v.name.toLowerCase().includes(k)));
+        const chosen = male || nonFemale || pool[0] || null;
+        return { voice: chosen, pitch: 0.75, rate: 0.95, label: chosen ? `${chosen.name} (نبرة رجولية)` : 'نبرة Abdo الرجولية' };
+      } else {
+        const female = pool.find(v => femaleKeys.some(k => v.name.toLowerCase().includes(k)));
+        const alt = pool.length > 1 ? pool[1] : pool[0];
+        const chosen = female || alt || null;
+        return { voice: chosen, pitch: 1.24, rate: 1.02, label: chosen ? `${chosen.name} (نبرة أنثوية)` : 'نبرة سميرة الأنثوية' };
+      }
+    }
+
+    function speakAssistant(text, overrideRole) {
+      if (state.settings.muted || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const role = overrideRole || state.assistant.selected || 'abdo';
+        const lang = state.settings.lang || 'ar';
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang === 'en' ? 'en-US' : lang === 'tr' ? 'tr-TR' : 'ar-SA';
+        const cfg = getDistinctVoiceConfig(role, lang);
+        if (cfg.voice) u.voice = cfg.voice;
+        u.pitch = cfg.pitch;
+        u.rate = cfg.rate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        // Ignore speech API errors on restricted browsers
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        if (state.activeSection === 'assistants') renderAssistants();
+      };
+    }
+
+    function renderAssistants() {
+      const isSamira = state.assistant.selected === 'samira';
+      document.getElementById('select-abdo-btn').className = `btn ${!isSamira ? 'btn-primary' : 'btn-secondary'}`;
+      document.getElementById('select-samira-btn').className = `btn ${isSamira ? 'btn-primary' : 'btn-secondary'}`;
+      document.getElementById('assist-avatar').textContent = isSamira ? '👩🏻' : '🧔🏽‍♂️';
+      document.getElementById('assist-title').textContent = isSamira ? 'المساعدة سميرة (Samira)' : 'المساعد Abdo';
+      document.getElementById('assist-desc').textContent = isSamira
+        ? 'تساعدك سميرة في تنظيم مهامك اليومية وتذكرك بالمواعيد بصوت أنثوي واضح.'
+        : 'يساعدك Abdo في ترتيب جدولك اليومي وتذكيرك في الوقت المناسب بصوت رجولي مميز.';
+
+      const cfg = getDistinctVoiceConfig(state.assistant.selected, state.settings.lang || 'ar');
+      document.getElementById('assist-voice-meta').textContent = `🎙️ الصوت النشط: ${cfg.label}`;
+
+      const tasks = state.assistant.tasks;
+      document.getElementById('assist-tasks-count').textContent = `${tasks.filter(t => t.done).length} / ${tasks.length} مكتملة`;
+
+      const list = document.getElementById('assist-tasks-list');
+      list.innerHTML = '';
+      if (!tasks.length) {
+        list.innerHTML = `<div class="subcard text-xs text-muted" style="text-align:center;">لا توجد مهام مجدولة حالياً.</div>`;
+        return;
+      }
+
+      tasks.forEach(t => {
+        const row = document.createElement('div');
+        row.className = 'subcard flex-between';
+        row.innerHTML = `
+          <div class="flex-row">
+            <button type="button" class="btn ${t.done ? 'btn-soft' : 'btn-secondary'} t-done-btn" style="padding:4px 9px; min-height:30px;">${t.done ? '✓' : '○'}</button>
+            <div>
+              <p class="text-sm" style="font-weight:800; ${t.done ? 'text-decoration:line-through; opacity:0.65;' : ''}">${esc(t.title)}</p>
+              <p class="text-xs text-muted">⏰ ${esc(t.time)} • ${esc(t.priority)}</p>
+            </div>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-soft t-remind-btn" style="padding:5px 10px; min-height:32px;">🔔 تذكير</button>
+            <button type="button" class="btn btn-danger t-del-btn" style="padding:5px 9px; min-height:32px;">✕</button>
+          </div>
+        `;
+        row.querySelector('.t-done-btn').addEventListener('click', () => {
+          t.done = !t.done;
+          saveState();
+          renderAssistants();
+        });
+        row.querySelector('.t-remind-btn').addEventListener('click', () => openReminder(t));
+        row.querySelector('.t-del-btn').addEventListener('click', () => {
+          state.assistant.tasks = state.assistant.tasks.filter(x => x.id !== t.id);
+          saveState();
+          renderAssistants();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function openReminder(task) {
+      const isSamira = state.assistant.selected === 'samira';
+      const sender = isSamira ? 'سميرة (Samira)' : 'Abdo';
+      const msg = `${sender} يذكرك بمهمة: ${task.title} في الساعة ${task.time}`;
+      lastReminderSpeech = msg;
+      document.getElementById('rem-avatar').textContent = isSamira ? '👩🏻' : '🧔🏽‍♂️';
+      document.getElementById('rem-sender').textContent = `تنبيه من ${sender}`;
+      document.getElementById('rem-title').textContent = task.title;
+      document.getElementById('rem-body').textContent = `الوقت المحدد: ${task.time} • الأولوية: ${task.priority}`;
+      document.getElementById('reminder-modal').classList.remove('hidden');
+      speakAssistant(msg);
+    }
+
+    /* =====================================================================
+       8. SECTION 05: MINI-GAMES (SNAKE, 2048, TIC-TAC-TOE)
+    ===================================================================== */
+    let snakeTimer = null;
+    let snake = { cells: [], dir: { x: 1, y: 0 }, food: { x: 10, y: 10 }, score: 0 };
+
+    function startSnake() {
+      if (snakeTimer) clearInterval(snakeTimer);
+      snake = {
+        cells: [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }],
+        dir: { x: 1, y: 0 },
+        food: { x: 13, y: 9 },
+        score: 0
+      };
+      document.getElementById('snake-score').textContent = '0';
+      document.getElementById('snake-best').textContent = state.games.snakeBest || 0;
+      snakeTimer = setInterval(tickSnake, 140);
+    }
+
+    function tickSnake() {
+      if (state.activeSection !== 'games') return;
+      const cv = document.getElementById('snake-canvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const N = 18;
+      const step = cv.width / N;
+      const head = { x: snake.cells[0].x + snake.dir.x, y: snake.cells[0].y + snake.dir.y };
+
+      if (head.x < 0 || head.x >= N || head.y < 0 || head.y >= N || snake.cells.some(s => s.x === head.x && s.y === head.y)) {
+        clearInterval(snakeTimer);
+        toast(`انتهت اللعبة! نقاطك: ${snake.score}`);
+        return;
+      }
+
+      snake.cells.unshift(head);
+      if (head.x === snake.food.x && head.y === snake.food.y) {
+        snake.score += 10;
+        document.getElementById('snake-score').textContent = snake.score;
+        if (snake.score > (state.games.snakeBest || 0)) {
+          state.games.snakeBest = snake.score;
+          document.getElementById('snake-best').textContent = snake.score;
+          saveState();
+        }
+        snake.food = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) };
+      } else {
+        snake.cells.pop();
+      }
+
+      ctx.fillStyle = '#030712';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc((snake.food.x + 0.5) * step, (snake.food.y + 0.5) * step, step * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      snake.cells.forEach((seg, i) => {
+        ctx.fillStyle = i === 0 ? '#10b981' : '#34d399';
+        ctx.fillRect(seg.x * step + 1, seg.y * step + 1, step - 2, step - 2);
+      });
+    }
+
+    let grid2048 = Array.from({ length: 4 }, () => Array(4).fill(0));
+    let score2048 = 0;
+
+    function init2048() {
+      grid2048 = Array.from({ length: 4 }, () => Array(4).fill(0));
+      score2048 = 0;
+      spawn2048();
+      spawn2048();
+      render2048();
+    }
+
+    function spawn2048() {
+      const empty = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!grid2048[r][c]) empty.push([r, c]);
+      if (!empty.length) return;
+      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+      grid2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+    }
+
+    function slide2048(arr) {
+      const nums = arr.filter(Boolean);
+      const res = [];
+      for (let i = 0; i < nums.length; i++) {
+        if (nums[i] === nums[i + 1]) {
+          score2048 += nums[i] * 2;
+          res.push(nums[i] * 2);
+          i++;
+        } else res.push(nums[i]);
+      }
+      while (res.length < 4) res.push(0);
+      return res;
+    }
+
+    function move2048(dir) {
+      const before = JSON.stringify(grid2048);
+      if (dir === 'left') grid2048 = grid2048.map(r => slide2048(r));
+      if (dir === 'right') grid2048 = grid2048.map(r => slide2048([...r].reverse()).reverse());
+      if (dir === 'up') {
+        for (let c = 0; c < 4; c++) {
+          const col = slide2048([0,1,2,3].map(r => grid2048[r][c]));
+          for (let r = 0; r < 4; r++) grid2048[r][c] = col[r];
+        }
+      }
+      if (dir === 'down') {
+        for (let c = 0; c < 4; c++) {
+          const col = slide2048([3,2,1,0].map(r => grid2048[r][c])).reverse();
+          for (let r = 0; r < 4; r++) grid2048[r][c] = col[r];
+        }
+      }
+      if (JSON.stringify(grid2048) !== before) {
+        spawn2048();
+        if (score2048 > (state.games.g2048Best || 0)) {
+          state.games.g2048Best = score2048;
+          saveState();
+        }
+        render2048();
+      }
+    }
+
+    function render2048() {
+      document.getElementById('g2048-score').textContent = score2048;
+      document.getElementById('g2048-best').textContent = state.games.g2048Best || 0;
+      const box = document.getElementById('g2048-board');
+      box.innerHTML = grid2048.flat().map(v => {
+        const bg = !v ? 'rgba(148,163,184,0.12)' : v <= 4 ? 'rgba(59,130,246,0.35)' : v <= 16 ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.5)';
+        return `<div class="tile-2048" style="background:${bg};">${v || ''}</div>`;
+      }).join('');
+    }
+
+    let tttBoard = Array(9).fill('');
+    let tttTurn = 'X';
+
+    function renderTTT() {
+      document.getElementById('ttt-wx').textContent = state.games.tttWins.X || 0;
+      document.getElementById('ttt-wo').textContent = state.games.tttWins.O || 0;
+      const grid = document.getElementById('ttt-grid');
+      grid.innerHTML = '';
+      tttBoard.forEach((val, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ttt-cell';
+        b.style.color = val === 'X' ? '#38bdf8' : '#fbbf24';
+        b.textContent = val;
+        b.addEventListener('click', () => {
+          if (tttBoard[idx]) return;
+          tttBoard[idx] = tttTurn;
+          const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+          if (lines.some(([a,b2,c]) => tttBoard[a] && tttBoard[a] === tttBoard[b2] && tttBoard[a] === tttBoard[c])) {
+            state.games.tttWins[tttTurn] = (state.games.tttWins[tttTurn] || 0) + 1;
+            saveState();
+            document.getElementById('ttt-status').textContent = `🎉 فاز ${tttTurn}!`;
+            renderTTT();
+            setTimeout(() => { tttBoard = Array(9).fill(''); tttTurn = 'X'; document.getElementById('ttt-status').textContent = 'دور اللاعب X'; renderTTT(); }, 1000);
+            return;
+          }
+          if (tttBoard.every(Boolean)) {
+            document.getElementById('ttt-status').textContent = 'تعادل!';
+            renderTTT();
+            setTimeout(() => { tttBoard = Array(9).fill(''); tttTurn = 'X'; document.getElementById('ttt-status').textContent = 'دور اللاعب X'; renderTTT(); }, 900);
+            return;
+          }
+          tttTurn = tttTurn === 'X' ? 'O' : 'X';
+          document.getElementById('ttt-status').textContent = `دور اللاعب ${tttTurn}`;
+          renderTTT();
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    /* =====================================================================
+       9. SECTIONS 06, 07, 08, 09, 10
+    ===================================================================== */
+    let swSeconds = 0, swTimer = null;
+
+    function renderGaming() {
+      document.getElementById('gaming-limit-input').value = state.gaming.dailyLimit;
+      const today = todayISO();
+      const total = state.gaming.logs.filter(l => l.date === today).reduce((a, b) => a + Number(b.hours || 0), 0);
+      const badge = document.getElementById('gaming-limit-badge');
+      badge.textContent = total > state.gaming.dailyLimit
+        ? `تجاوز الحد (${total.toFixed(1)} / ${state.gaming.dailyLimit} س)`
+        : `اليوم: ${total.toFixed(1)} / ${state.gaming.dailyLimit} س`;
+      badge.className = `badge ${total > state.gaming.dailyLimit ? 'badge-danger' : 'badge-accent'}`;
+
+      renderBarSVG('gaming-svg-chart', ['سبت', 'أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'], state.gaming.weeklyHours, getAccentHex(), 5, 'س');
+      const list = document.getElementById('gaming-logs-list');
+      list.innerHTML = state.gaming.logs.map(l => `
+        <div class="subcard flex-between text-xs">
+          <strong>🎮 ${esc(l.game)}</strong>
+          <span class="text-accent" style="font-weight:800;">${l.hours} ساعة (${esc(l.date)})</span>
+        </div>
+      `).join('');
+    }
+
+    function renderHomework() {
+      const f = state.homework.filter || 'ALL';
+      const box = document.getElementById('hw-list');
+      const items = state.homework.items.filter(h => f === 'ALL' || h.status === f);
+      box.innerHTML = '';
+      if (!items.length) {
+        box.innerHTML = `<div class="card text-xs text-muted" style="text-align:center;">لا توجد واجبات في هذه الفئة.</div>`;
+        return;
+      }
+      items.forEach(h => {
+        const badgeCls = h.status === 'تم الإنجاز' ? 'badge-success' : h.status === 'قيد التنفيذ' ? 'badge-warn' : 'badge-danger';
+        const card = document.createElement('div');
+        card.className = 'card flex-between';
+        card.innerHTML = `
+          <div class="stack-sm" style="gap:4px;">
+            <div class="flex-row">
+              <span class="badge badge-accent">${esc(h.subject)}</span>
+              <span class="badge ${badgeCls}">${esc(h.status)}</span>
+              <span class="text-xs text-muted">📅 ${esc(h.due)}</span>
+            </div>
+            <h4 class="text-sm" style="font-weight:800;">${esc(h.title)}</h4>
+          </div>
+          <div class="flex-row">
+            <select class="input hw-status-sel" style="width:auto; padding:6px 10px;">
+              <option value="لم يتم" ${h.status === 'لم يتم' ? 'selected' : ''}>لم يتم</option>
+              <option value="قيد التنفيذ" ${h.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
+              <option value="تم الإنجاز" ${h.status === 'تم الإنجاز' ? 'selected' : ''}>تم الإنجاز</option>
+            </select>
+            <button type="button" class="btn btn-danger hw-del-btn" style="padding:6px 10px; min-height:34px;">✕</button>
+          </div>
+        `;
+        card.querySelector('.hw-status-sel').addEventListener('change', e => {
+          h.status = e.target.value;
+          saveState();
+          renderHomework();
+        });
+        card.querySelector('.hw-del-btn').addEventListener('click', () => {
+          state.homework.items = state.homework.items.filter(x => x.id !== h.id);
+          saveState();
+          renderHomework();
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function renderPubg() {
+      const p = state.pubg;
+      document.getElementById('pubg-profile-card').innerHTML = `
+        <div class="flex-between">
+          <div>
+            <h4 class="text-lg">${esc(p.nickname)}</h4>
+            <p class="text-xs text-muted" style="font-family:monospace;">ID: ${esc(p.playerId)}</p>
+          </div>
+          <span class="badge badge-accent">${esc(p.rank)}</span>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="text-align:center; padding:10px;"><p class="text-xs text-muted">K/D</p><p class="text-lg text-accent">${p.kd}</p></div>
+          <div class="card" style="text-align:center; padding:10px;"><p class="text-xs text-muted">نسبة الفوز</p><p class="text-lg">${esc(p.winRate)}</p></div>
+          <div class="card" style="text-align:center; padding:10px;"><p class="text-xs text-muted">متوسط الضرر</p><p class="text-lg">${p.avgDamage}</p></div>
+        </div>
+      `;
+      renderLineSVG('pubg-svg-chart', ['أسبوع 1', 'أسبوع 2', 'أسبوع 3', 'الحالي'], p.trendKd, getAccentHex());
+      runPubgCompare();
+
+      const counts = {};
+      p.mistakes.forEach(m => { counts[m.type] = (counts[m.type] || 0) + 1; });
+      const total = Math.max(1, p.mistakes.length);
+      document.getElementById('pubg-mistakes-bars').innerHTML = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => {
+          const pct = Math.round((v / total) * 100);
+          return `
+            <div class="stack-sm" style="gap:4px;">
+              <div class="flex-between text-xs"><strong>${esc(k)}</strong><span class="text-accent">${v} مرات (${pct}%)</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+
+      document.getElementById('pubg-mistakes-list').innerHTML = p.mistakes.map(m =>
+        `<div class="text-xs text-muted">• <strong>${esc(m.type)}</strong>: ${esc(m.note)} (${esc(m.date)})</div>`
+      ).join('');
+    }
+
+    function runPubgCompare() {
+      const id1 = document.getElementById('pubg-cmp-id1').value.trim() || '5148293012';
+      const id2 = document.getElementById('pubg-cmp-id2').value.trim() || '5982104471';
+      const s1 = id1.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      const s2 = id2.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      const kd1 = Number((2.5 + (s1 % 30) / 10).toFixed(2));
+      const kd2 = Number((2.5 + (s2 % 30) / 10).toFixed(2));
+      const dmg1 = 450 + (s1 % 320);
+      const dmg2 = 450 + (s2 % 320);
+
+      document.getElementById('pubg-cmp-grid').innerHTML = `
+        <div class="subcard stack-sm"><p class="text-xs text-accent" style="font-weight:800;">الحساب 1: ${esc(id1)}</p><p class="text-sm" style="font-weight:800;">K/D: ${kd1} • ضرر: ${dmg1}</p></div>
+        <div class="subcard stack-sm"><p class="text-xs" style="font-weight:800; color:#fbbf24;">الحساب 2: ${esc(id2)}</p><p class="text-sm" style="font-weight:800;">K/D: ${kd2} • ضرر: ${dmg2}</p></div>
+        <div class="subcard stack-sm"><p class="text-xs text-accent" style="font-weight:800;">🧠 التحليل المقارن</p><p class="text-xs">الأفضلية لـ <strong>${esc(kd1 >= kd2 ? id1 : id2)}</strong> بفارق K/D (${Math.abs(kd1 - kd2).toFixed(2)}).</p></div>
+      `;
+    }
+
+    function renderHealth() {
+      const calIn = state.health.foods.reduce((a, b) => a + Number(b.cal || 0), 0);
+      const calOut = state.health.workouts.filter(w => w.done).reduce((a, b) => a + Number(b.cal || 0), 0);
+      document.getElementById('h-cal-in').textContent = `${calIn} kcal`;
+      document.getElementById('h-cal-out').textContent = `${calOut} kcal`;
+      document.getElementById('h-cal-net').textContent = `${calIn - calOut} kcal`;
+
+      const wBox = document.getElementById('health-workouts-list');
+      wBox.innerHTML = '';
+      state.health.workouts.forEach(w => {
+        const row = document.createElement('div');
+        row.className = 'subcard flex-between';
+        row.innerHTML = `
+          <button type="button" class="flex-row text-xs w-toggle-btn" style="font-weight:700; text-align:right;">
+            <span class="badge ${w.done ? 'badge-success' : 'badge-warn'}">${w.done ? '✓' : '○'}</span>
+            <span style="${w.done ? 'text-decoration:line-through; opacity:0.65;' : ''}">${esc(w.title)}</span>
+          </button>
+          <span class="text-xs" style="color:#34d399; font-weight:800;">-${w.cal} kcal</span>
+        `;
+        row.querySelector('.w-toggle-btn').addEventListener('click', () => {
+          w.done = !w.done;
+          saveState();
+          renderHealth();
+        });
+        wBox.appendChild(row);
+      });
+
+      const fBox = document.getElementById('health-foods-list');
+      fBox.innerHTML = '';
+      state.health.foods.forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'subcard flex-between text-xs';
+        row.innerHTML = `
+          <div><span class="badge badge-accent">${esc(f.meal)}</span> <strong>${esc(f.name)}</strong></div>
+          <div class="flex-row">
+            <strong style="color:#fbbf24;">+${f.cal} kcal</strong>
+            <button type="button" class="btn btn-danger f-del-btn" style="padding:3px 8px; min-height:26px;">✕</button>
+          </div>
+        `;
+        row.querySelector('.f-del-btn').addEventListener('click', () => {
+          state.health.foods = state.health.foods.filter(x => x.id !== f.id);
+          saveState();
+          renderHealth();
+        });
+        fBox.appendChild(row);
+      });
+    }
+
+    function applyVisualSettings() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
+      document.documentElement.setAttribute('data-accent', state.settings.accent || 'blue');
+      const lang = state.settings.lang || 'ar';
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      const tLabel = document.getElementById('settings-theme-txt');
+      if (tLabel) tLabel.textContent = state.settings.theme === 'dark' ? 'الوضع الداكن (Dark Mode)' : 'الوضع العادي الفاتح (Light Mode)';
+      document.getElementById('voice-mute-icon').textContent = state.settings.muted ? '🔇' : '🔊';
+      document.getElementById('voice-mute-label').textContent = state.settings.muted ? 'الصوت مكتوم' : 'الصوت مفعل';
+    }
+
+    function renderSettings() {
+      applyVisualSettings();
+      const lang = state.settings.lang || 'ar';
+      document.querySelectorAll('.lang-pick-btn').forEach(b => {
+        b.className = `btn ${b.dataset.lang === lang ? 'btn-primary' : 'btn-secondary'} lang-pick-btn`;
+      });
+
+      const accGrid = document.getElementById('settings-accounts-grid');
+      accGrid.innerHTML = '';
+      state.accounts.forEach(acc => {
+        const isCur = acc.name === state.activeUser?.name;
+        const card = document.createElement('div');
+        card.className = 'subcard flex-between';
+        card.innerHTML = `
+          <div>
+            <p class="text-xs" style="font-weight:800;">${esc(acc.name)} ${isCur ? '<span class="text-accent">(الحالي)</span>' : ''}</p>
+            <p class="text-xs text-muted">${esc(acc.email || '')}</p>
+          </div>
+          ${!isCur ? `<button type="button" class="btn btn-primary sw-acc-btn" style="padding:5px 10px; min-height:30px;">تبديل</button>` : ''}
+        `;
+        const sw = card.querySelector('.sw-acc-btn');
+        if (sw) sw.addEventListener('click', () => loginUser(acc.name, acc.email, acc.provider));
+        accGrid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       10. BIND ALL EVENTS & START APP SAFELY
+    ===================================================================== */
+    function showAppShell() {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      applyVisualSettings();
+      updateTopHeader();
+      updateTopKPIs();
+      renderNavigation();
+      renderStudy();
+      switchSection(state.activeSection || 'study');
+    }
+
+    function bindEvents() {
+      // Login Events
+      const loginInput = document.getElementById('login-name');
+      loginInput.addEventListener('input', () => {
+        document.getElementById('login-live-greeting').textContent = formatGreeting(loginInput.value);
+      });
+
+      document.querySelectorAll('.quick-user-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          loginInput.value = btn.dataset.name;
+          document.getElementById('login-email').value = btn.dataset.email;
+          document.getElementById('login-live-greeting').textContent = formatGreeting(btn.dataset.name);
+        });
+      });
+
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        loginUser(loginInput.value, document.getElementById('login-email').value, 'حساب مباشر');
+      });
+
+      document.getElementById('fb-login-btn').addEventListener('click', () => {
+        loginUser(loginInput.value, document.getElementById('login-email').value || 'fb@facebook.com', 'Facebook');
+      });
+
+      // Top Header Buttons
+      document.getElementById('voice-mute-btn').addEventListener('click', () => {
+        state.settings.muted = !state.settings.muted;
+        saveState();
+        applyVisualSettings();
+        toast(state.settings.muted ? 'تم كتم الصوت' : 'تم تفعيل الصوت');
+      });
+      document.getElementById('top-settings-btn').addEventListener('click', () => switchSection('settings'));
+      const doLogout = () => {
+        state.loggedIn = false;
+        saveState();
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+        renderLoginSaved();
+      };
+      document.getElementById('top-logout-btn').addEventListener('click', doLogout);
+      document.getElementById('settings-logout-btn').addEventListener('click', doLogout);
+
+      // Study Events
+      document.getElementById('study-search').addEventListener('input', renderStudy);
+      document.querySelectorAll('.study-tag-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.study.tagFilter = btn.dataset.tag;
+          document.querySelectorAll('.study-tag-filter').forEach(b => {
+            b.className = `btn ${b.dataset.tag === state.study.tagFilter ? 'btn-primary' : 'btn-secondary'} study-tag-filter`;
+          });
+          renderStudy();
+        });
+      });
+
+      document.getElementById('add-subject-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-subject-input').value.trim();
+        if (!name) return;
+        const id = 'sub-' + Date.now();
+        state.study.subjects.push({ id, name });
+        state.study.selectedSubjectId = id;
+        document.getElementById('new-subject-input').value = '';
+        saveState();
+        renderStudy();
+        toast(`تمت إضافة مادة "${name}"`);
+      });
+
+      document.getElementById('study-file-picker').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingStudyFileName = file.name;
+        pendingStudyFileUrl = URL.createObjectURL(file);
+        if (!document.getElementById('study-title-input').value) {
+          document.getElementById('study-title-input').value = file.name;
+        }
+      });
+
+      document.getElementById('add-study-entry-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const subjectId = document.getElementById('study-subject-select').value;
+        const lesson = document.getElementById('study-lesson-input').value.trim();
+        const type = document.getElementById('study-type-select').value;
+        const title = document.getElementById('study-title-input').value.trim() || pendingStudyFileName;
+        const tag = document.getElementById('study-tag-select').value;
+        const note = document.getElementById('study-note-input').value.trim();
+        if (!subjectId || !lesson || !title) return;
+
+        state.study.entries.unshift({
+          id: 'e-' + Date.now(),
+          subjectId,
+          lesson,
+          title,
+          type,
+          tag,
+          note,
+          fileUrl: pendingStudyFileUrl
+        });
+        pendingStudyFileUrl = '';
+        pendingStudyFileName = '';
+        document.getElementById('study-title-input').value = '';
+        document.getElementById('study-note-input').value = '';
+        saveState();
+        renderStudy();
+        toast('تم حفظ المرجع في أرشيف الدراسة');
+      });
+
+      // Prayer Events
+      document.getElementById('prayer-date').addEventListener('change', renderPrayers);
+      document.querySelectorAll('.prayer-chart-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.prayers.chartMode = btn.dataset.mode;
+          document.querySelectorAll('.prayer-chart-tab').forEach(b => {
+            b.className = `btn ${b.dataset.mode === state.prayers.chartMode ? 'btn-primary' : 'btn-secondary'} prayer-chart-tab`;
+          });
+          saveState();
+          renderPrayers();
+        });
+      });
+
+      // Chess Events
+      document.querySelectorAll('.chess-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.mode;
+          chess.mode = m;
+          document.querySelectorAll('.chess-mode-btn').forEach(b => {
+            b.className = `btn ${b.dataset.mode === m ? 'btn-primary' : 'btn-secondary'} chess-mode-btn`;
+          });
+          document.getElementById('chess-play-panel').classList.toggle('hidden', m === 'chesscom' || m === 'compare');
+          document.getElementById('chesscom-single-panel').classList.toggle('hidden', m !== 'chesscom');
+          document.getElementById('chesscom-compare-panel').classList.toggle('hidden', m !== 'compare');
+          document.getElementById('bot-level-box').classList.toggle('hidden', m !== 'coach');
+
+          if (m === 'pvp') {
+            document.getElementById('chess-clock-bar').classList.remove('hidden');
+            updateChessClockUI();
+          } else if (m === 'puzzle') {
+            const puz = TACTIC_PUZZLES[chess.puzzleIndex];
+            chess.board = puz.board.map(r => [...r]);
+            chess.turn = 'w';
+            chess.selected = null;
+            renderChessAll();
+          } else if (m === 'chesscom') {
+            runChessSingleLookup();
+          } else if (m === 'compare') {
+            runChessComparison();
+          } else {
+            renderChessAll();
+          }
+        });
+      });
+
+      document.getElementById('chess-new-btn').addEventListener('click', () => {
+        chess.board = START_BOARD.map(r => [...r]);
+        chess.turn = 'w';
+        chess.selected = null;
+        chess.lastMove = null;
+        chess.pgn = [];
+        chess.annotated = [];
+        chess.historyStack = [];
+        renderChessAll();
+        toast('تم بدء دور شطرنج جديد');
+      });
+
+      document.getElementById('chess-undo-btn').addEventListener('click', () => {
+        if (!chess.historyStack.length) { toast('لا توجد نقلات سابقة'); return; }
+        const prev = chess.historyStack.pop();
+        chess.board = prev.board;
+        chess.turn = prev.turn;
+        chess.pgn = prev.pgn;
+        chess.annotated = prev.annotated;
+        chess.lastMove = prev.lastMove;
+        chess.selected = null;
+        renderChessAll();
+      });
+
+      document.getElementById('chess-clock-toggle-btn').addEventListener('click', () => {
+        document.getElementById('chess-clock-bar').classList.toggle('hidden');
+        updateChessClockUI();
+      });
+      document.getElementById('clock-start-btn').addEventListener('click', () => {
+        chess.clockOn = !chess.clockOn;
+        document.getElementById('clock-start-btn').textContent = chess.clockOn ? '⏸ إيقاف' : '▶ تشغيل';
+        updateChessClockUI();
+      });
+      document.getElementById('clock-reset-btn').addEventListener('click', () => {
+        chess.clocks = { w: 300, b: 300 };
+        chess.clockOn = false;
+        document.getElementById('clock-start-btn').textContent = '▶ تشغيل';
+        updateChessClockUI();
+      });
+
+      document.getElementById('chess-hint-btn').addEventListener('click', () => {
+        if (chess.mode === 'puzzle') {
+          const puz = TACTIC_PUZZLES[chess.puzzleIndex];
+          document.getElementById('chess-coach-msg').textContent = `💡 تلميح اللغز: حرّك من ${sqName(puz.move.fr, puz.move.fc)} إلى ${sqName(puz.move.tr, puz.move.tc)}.`;
+          return;
+        }
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if (chess.board[r][c]?.startsWith(chess.turn)) {
+              const moves = getLegalMoves(chess.board, r, c);
+              if (moves.length) {
+                const [tr, tc] = moves[0];
+                document.getElementById('chess-coach-msg').textContent = `💡 تلميح: جرّب تحريك ${CHESS_GLYPHS[chess.board[r][c]]} من ${sqName(r, c)} إلى ${sqName(tr, tc)}.`;
+                return;
+              }
+            }
+          }
+        }
+      });
+
+      document.getElementById('puzzle-next-btn').addEventListener('click', () => {
+        chess.puzzleIndex = (chess.puzzleIndex + 1) % TACTIC_PUZZLES.length;
+        document.getElementById('puzzle-sol-text').classList.add('hidden');
+        renderChessAll();
+      });
+      document.getElementById('puzzle-load-btn').addEventListener('click', () => {
+        chess.mode = 'puzzle';
+        const puz = TACTIC_PUZZLES[chess.puzzleIndex];
+        chess.board = puz.board.map(r => [...r]);
+        chess.turn = 'w';
+        chess.selected = null;
+        renderChessAll();
+        toast('تم وضع اللغز التكتيكي على الرقعة');
+      });
+      document.getElementById('puzzle-sol-btn').addEventListener('click', () => {
+        document.getElementById('puzzle-sol-text').classList.toggle('hidden');
+      });
+
+      document.getElementById('chesscom-fetch-form').addEventListener('submit', e => { e.preventDefault(); runChessSingleLookup(); });
+      document.getElementById('chesscom-cmp-form').addEventListener('submit', e => { e.preventDefault(); runChessComparison(); });
+
+      // Assistants Events
+      document.getElementById('select-abdo-btn').addEventListener('click', () => {
+        state.assistant.selected = 'abdo';
+        saveState();
+        renderAssistants();
+        speakAssistant(`هلا ${state.activeUser.name}، أنا عبده جاهز لتنظيم يومك في إنجاز.`, 'abdo');
+      });
+      document.getElementById('select-samira-btn').addEventListener('click', () => {
+        state.assistant.selected = 'samira';
+        saveState();
+        renderAssistants();
+        speakAssistant(`أهلاً ${state.activeUser.name}، أنا سميرة جاهزة لترتيب مواعيدك في إنجاز.`, 'samira');
+      });
+      document.getElementById('test-abdo-voice-btn').addEventListener('click', () => {
+        const msg = `مرحباً ${state.activeUser.name}، أنا عبده مساعدك الشخصي، صوتي الآن بنبرة رجولية مميزة.`;
+        toast(msg);
+        speakAssistant(msg, 'abdo');
+      });
+      document.getElementById('test-samira-voice-btn').addEventListener('click', () => {
+        const msg = `أهلاً بك ${state.activeUser.name}، أنا سميرة مساعدتك الشخصية في تطبيق إنجاز.`;
+        toast(msg);
+        speakAssistant(msg, 'samira');
+      });
+
+      document.getElementById('add-task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('task-title-input').value.trim();
+        const time = document.getElementById('task-time-input').value;
+        const priority = document.getElementById('task-priority-input').value;
+        if (!title) return;
+        state.assistant.tasks.push({ id: 't-' + Date.now(), title, time, priority, done: false, reminded: false });
+        state.assistant.tasks.sort((a, b) => a.time.localeCompare(b.time));
+        document.getElementById('task-title-input').value = '';
+        saveState();
+        renderAssistants();
+        toast(`تمت إضافة "${title}" إلى جدول اليوم`);
+      });
+
+      document.getElementById('rem-close-x').addEventListener('click', () => document.getElementById('reminder-modal').classList.add('hidden'));
+      document.getElementById('rem-ok-btn').addEventListener('click', () => document.getElementById('reminder-modal').classList.add('hidden'));
+      document.getElementById('rem-speak-btn').addEventListener('click', () => speakAssistant(lastReminderSpeech));
+
+      // Mini-Games Events
+      document.querySelectorAll('.mg-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.game;
+          document.querySelectorAll('.mg-tab-btn').forEach(b => {
+            b.className = `btn ${b.dataset.game === g ? 'btn-primary' : 'btn-secondary'} mg-tab-btn`;
+          });
+          document.getElementById('mg-panel-snake').classList.toggle('hidden', g !== 'snake');
+          document.getElementById('mg-panel-2048').classList.toggle('hidden', g !== '2048');
+          document.getElementById('mg-panel-ttt').classList.toggle('hidden', g !== 'ttt');
+          if (g === 'snake') startSnake();
+          if (g === '2048') init2048();
+          if (g === 'ttt') renderTTT();
+        });
+      });
+
+      document.getElementById('snake-start-btn').addEventListener('click', startSnake);
+      document.querySelectorAll('.snake-dir-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dx = Number(btn.dataset.dx), dy = Number(btn.dataset.dy);
+          if (snake.dir.x + dx !== 0 || snake.dir.y + dy !== 0) snake.dir = { x: dx, y: dy };
+        });
+      });
+
+      document.getElementById('g2048-new-btn').addEventListener('click', init2048);
+      document.querySelectorAll('.g2048-dir-btn').forEach(btn => {
+        btn.addEventListener('click', () => move2048(btn.dataset.dir));
+      });
+      document.getElementById('ttt-reset-btn').addEventListener('click', () => {
+        tttBoard = Array(9).fill('');
+        tttTurn = 'X';
+        document.getElementById('ttt-status').textContent = 'دور اللاعب X';
+        renderTTT();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (state.activeSection !== 'games') return;
+        if (!document.getElementById('mg-panel-snake').classList.contains('hidden')) {
+          if (e.key === 'ArrowUp' && snake.dir.y !== 1) snake.dir = { x: 0, y: -1 };
+          if (e.key === 'ArrowDown' && snake.dir.y !== -1) snake.dir = { x: 0, y: 1 };
+          if (e.key === 'ArrowLeft' && snake.dir.x !== 1) snake.dir = { x: -1, y: 0 };
+          if (e.key === 'ArrowRight' && snake.dir.x !== -1) snake.dir = { x: 1, y: 0 };
+        } else if (!document.getElementById('mg-panel-2048').classList.contains('hidden')) {
+          if (e.key === 'ArrowUp') move2048('up');
+          if (e.key === 'ArrowDown') move2048('down');
+          if (e.key === 'ArrowLeft') move2048('left');
+          if (e.key === 'ArrowRight') move2048('right');
+        }
+      });
+
+      // Gaming Time Events
+      document.getElementById('gaming-limit-input').addEventListener('change', e => {
+        state.gaming.dailyLimit = Number(e.target.value) || 2.5;
+        saveState();
+        renderGaming();
+      });
+
+      document.getElementById('gaming-sw-toggle').addEventListener('click', () => {
+        const btn = document.getElementById('gaming-sw-toggle');
+        if (swTimer) {
+          clearInterval(swTimer);
+          swTimer = null;
+          btn.textContent = '▶ استئناف';
+        } else {
+          swTimer = setInterval(() => {
+            swSeconds++;
+            const h = String(Math.floor(swSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((swSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(swSeconds % 60).padStart(2, '0');
+            document.getElementById('gaming-stopwatch-txt').textContent = `${h}:${m}:${s}`;
+          }, 1000);
+          btn.textContent = '⏸ إيقاف مؤقت';
+        }
+      });
+
+      const addGameHours = (game, hours) => {
+        state.gaming.logs.unshift({ id: 'g-' + Date.now(), game, hours, date: todayISO() });
+        state.gaming.weeklyHours[state.gaming.weeklyHours.length - 1] =
+          Number((state.gaming.weeklyHours[state.gaming.weeklyHours.length - 1] + hours).toFixed(2));
+        saveState();
+        renderGaming();
+        toast(`تم تسجيل ${hours} ساعة لـ ${game}`);
+      };
+
+      document.getElementById('gaming-sw-save').addEventListener('click', () => {
+        if (swTimer) { clearInterval(swTimer); swTimer = null; document.getElementById('gaming-sw-toggle').textContent = '▶ بدء الجلسة'; }
+        const hrs = Math.max(0.1, Number((swSeconds / 3600).toFixed(2)));
+        addGameHours(document.getElementById('gaming-live-select').value, hrs);
+        swSeconds = 0;
+        document.getElementById('gaming-stopwatch-txt').textContent = '00:00:00';
+      });
+
+      document.getElementById('gaming-manual-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('gaming-manual-name').value.trim();
+        const hrs = Number(document.getElementById('gaming-manual-hours').value);
+        if (!name || !hrs) return;
+        addGameHours(name, hrs);
+        document.getElementById('gaming-manual-hours').value = '';
+      });
+
+      // Homework Events
+      document.querySelectorAll('.hw-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.homework.filter = btn.dataset.filter;
+          document.querySelectorAll('.hw-filter-btn').forEach(b => {
+            b.className = `btn ${b.dataset.filter === state.homework.filter ? 'btn-primary' : 'btn-secondary'} hw-filter-btn`;
+          });
+          renderHomework();
+        });
+      });
+
+      document.getElementById('hw-due').value = tomorrowISO();
+      document.getElementById('add-hw-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const subject = document.getElementById('hw-subject').value.trim();
+        const title = document.getElementById('hw-title').value.trim();
+        const due = document.getElementById('hw-due').value;
+        const status = document.getElementById('hw-status').value;
+        if (!subject || !title) return;
+        state.homework.items.unshift({ id: 'hw-' + Date.now(), subject, title, due, status });
+        document.getElementById('hw-title').value = '';
+        saveState();
+        renderHomework();
+        toast('تمت إضافة الواجب المدرسي');
+      });
+
+      // PUBG Events
+      document.getElementById('pubg-lookup-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const pid = document.getElementById('pubg-id-input').value.trim();
+        const nick = document.getElementById('pubg-nick-input').value.trim() || `Player_${pid.slice(-4)}`;
+        const seed = pid.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        const kd = Number((2.5 + (seed % 30) / 10).toFixed(2));
+        state.pubg.playerId = pid;
+        state.pubg.nickname = nick;
+        state.pubg.kd = kd;
+        state.pubg.avgDamage = 440 + (seed % 320);
+        state.pubg.trendKd = [Number(Math.max(1.2, kd - 1.1).toFixed(2)), Number(Math.max(1.5, kd - 0.6).toFixed(2)), Number(Math.max(1.8, kd - 0.2).toFixed(2)), kd];
+        saveState();
+        renderPubg();
+        toast(`تم تحديث بيانات حساب ببجي ${nick}`);
+      });
+
+      document.getElementById('pubg-cmp-form').addEventListener('submit', e => { e.preventDefault(); runPubgCompare(); });
+      document.getElementById('pubg-mistake-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const type = document.getElementById('pubg-mistake-select').value;
+        const note = document.getElementById('pubg-mistake-note').value.trim() || 'ملاحظة مباراة';
+        state.pubg.mistakes.unshift({ id: 'm-' + Date.now(), type, note, date: todayISO() });
+        document.getElementById('pubg-mistake-note').value = '';
+        saveState();
+        renderPubg();
+        toast('تم تسجيل الخطأ في التحليل');
+      });
+
+      // Health Events
+      document.getElementById('health-workout-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('workout-name').value.trim();
+        const cal = Number(document.getElementById('workout-cal').value) || 0;
+        if (!title) return;
+        state.health.workouts.push({ id: 'w-' + Date.now(), title, cal, done: false });
+        document.getElementById('workout-name').value = '';
+        saveState();
+        renderHealth();
+        toast('تمت إضافة النشاط الرياضي');
+      });
+
+      document.getElementById('health-food-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const meal = document.getElementById('food-meal').value;
+        const name = document.getElementById('food-name').value.trim();
+        const cal = Number(document.getElementById('food-cal').value) || 0;
+        if (!name || !cal) return;
+        state.health.foods.unshift({ id: 'f-' + Date.now(), meal, name, cal });
+        document.getElementById('food-name').value = '';
+        document.getElementById('food-cal').value = '';
+        saveState();
+        renderHealth();
+        toast(`تمت إضافة "${name}" (${cal} kcal)`);
+      });
+
+      // Settings Events
+      document.getElementById('toggle-theme-btn').addEventListener('click', () => {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderSettings();
+      });
+
+      document.querySelectorAll('.accent-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.settings.accent = btn.dataset.accent;
+          saveState();
+          renderSettings();
+          renderChessAll();
+          toast('تم تغيير لون التطبيق');
+        });
+      });
+
+      document.querySelectorAll('.lang-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.settings.lang = btn.dataset.lang;
+          saveState();
+          updateTopHeader();
+          renderNavigation();
+          renderSettings();
+        });
+      });
+
+      document.getElementById('settings-add-acc-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('settings-new-name').value.trim();
+        const email = document.getElementById('settings-new-email').value.trim();
+        if (!name) return;
+        document.getElementById('settings-new-name').value = '';
+        document.getElementById('settings-new-email').value = '';
+        loginUser(name, email, 'حساب إضافي');
+      });
+    }
+
+    // Boot safely
+    window.addEventListener('DOMContentLoaded', () => {
+      applyVisualSettings();
+      bindEvents();
+      renderLoginSaved();
+      if (state.loggedIn) {
+        showAppShell();
+      }
+    });
+  </script>
+</body>
+</html>
